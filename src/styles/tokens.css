@@ -1,0 +1,106 @@
+:root {
+  /* ==========================================================================
+     OFFICIAL FF DECORARU BRAND MANUAL PALETTE (Sistema Cromático Dual — p. 10)
+     Base Clara 40% Creme Algodão | Âncora 25% Espresso Cacau | 20% Ouro Mel
+     Apoio 10% Areia Avelã | Acento 5% Terracota + Espectro Aquarela Sublimação
+     ========================================================================== */
+  --bg-canvas: #FBF6EE;
+  --bg-elev: #FFFDF9;
+  --bg-subtle: #EFE4D4;
+
+  --bg-stage: #261B15;
+  --bg-stage-elev: #33251D;
+
+  --ink: #261B15;
+  --ink-muted: #5F4C40;
+
+  --ink-on-stage: #FBF6EE;
+  --ink-stage-muted: #D5C5B3;
+
+  --line: #E2D4C1;
+  --line-stage: rgba(251, 246, 238, 0.14);
+
+  /* Core Institutional Accents (Ouro Mel & Terracota — Zero Neon Orange per p. 13) */
+  --gold: #C69244;
+  --gold-deep: #8C611E;
+  --gold-soft: #F3E5CD;
+  --terracota: #B86B4B;
+
+  --accent: #9A5134;
+  --accent-bright: #C69244;
+  --accent-soft: #F4E6D4;
+  --accent-ink: #FFFFFF;
+
+  /* Espectro Cromático Aquarela Atelier (Exclusivo Variação 03 • Sublimação — p. 10) */
+  --sub-ametista: #845EC2;
+  --sub-magenta: #D65DB1;
+  --sub-coral: #EE6C4D;
+  --sub-amarelo: #F4B33E;
+  --sub-verde: #3FA37C;
+  --sub-azul: #199FB1;
+  --sub-gradient: linear-gradient(
+    135deg,
+    #845EC2 0%,
+    #D65DB1 22%,
+    #EE6C4D 46%,
+    #F4B33E 68%,
+    #3FA37C 85%,
+    #199FB1 100%
+  );
+
+  /* Accessible Social Action Roles (>= 4.8:1 contrast with white ink) */
+  --whatsapp: #127A3E;
+  --whatsapp-hover: #0E6332;
+  --instagram: #B8255F;
+  --instagram-grad: linear-gradient(135deg, #EE6C4D 0%, #D65DB1 52%, #845EC2 100%);
+
+  --focus-ring: #C69244;
+
+  /* Official Typography (Manual p. 11: Poppins Circular Geometric Matrix) */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Fluid Type Scale (360px -> 1520px) */
+  --text-xs: clamp(0.76rem, 0.73rem + 0.14vw, 0.83rem);
+  --text-sm: clamp(0.87rem, 0.84rem + 0.16vw, 0.95rem);
+  --text-base: clamp(0.98rem, 0.95rem + 0.18vw, 1.06rem);
+  --text-lg: clamp(1.12rem, 1.05rem + 0.34vw, 1.28rem);
+  --text-xl: clamp(1.34rem, 1.18rem + 0.70vw, 1.74rem);
+  --text-2xl: clamp(1.80rem, 1.45rem + 1.60vw, 2.75rem);
+  --text-3xl: clamp(2.25rem, 1.68rem + 2.75vw, 4.00rem);
+  --text-display: clamp(2.55rem, 1.80rem + 3.70vw, 4.85rem);
+
+  /* Spacing Rhythm */
+  --header-h: 72px;
+  --gutter: clamp(1.1rem, 0.75rem + 1.8vw, 2.75rem);
+  --page-max: 1380px;
+  --space-2xs: 0.375rem;
+  --space-xs: 0.625rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: clamp(4.5rem, 7vw, 7.5rem);
+
+  /* Radii & Depth */
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 26px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 12px 32px -12px rgba(38, 27, 21, 0.10), 0 2px 6px rgba(38, 27, 21, 0.04);
+  --shadow-float: 0 24px 54px -14px rgba(38, 27, 21, 0.18), 0 4px 14px rgba(38, 27, 21, 0.08);
+
+  /* Motion Language Tokens */
+  --dur-reduced: 120ms;
+  --dur-press: 140ms;
+  --dur-fast: 200ms;
+  --dur-accordion: 250ms;
+  --dur-base: 340ms;
+  --dur-slow: 720ms;
+  --dur-marquee: 10s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}

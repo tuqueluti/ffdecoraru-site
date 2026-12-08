@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FF Decoraru | Personalizados, Brindes e Sublimação sob Medida</title>
+    <meta
+      name="description"
+      content="FF Decoraru em Araranguá, SC: personalizados corporativos, brindes e sublimação total em cangas, toalhas, lenços, bolsas, ponchos, camisetas Dryfit e quadros borda infinita. Enviamos para todo o Brasil."
+    />
+    <meta name="theme-color" content="#261B15" />
+    <link rel="canonical" href="https://ffdecoraru.com.br/" />
+
+    <!-- Official Brand Icons & OpenGraph -->
+    <link rel="icon" type="image/png" href="./assets/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tuqueluti.github.io/ffdecoraru-site/" />
+    <meta property="og:site_name" content="FF Decoraru • Personalizados & Brindes" />
+    <meta property="og:title" content="FF Decoraru | Personalizados, Brindes e Sublimação" />
+    <meta
+      property="og:description"
+      content="Sua marca e seus momentos com acabamento de presente. Explore o catálogo interativo 2026 com 41 produtos, estúdio de personalização com IA e atendimento direto pelo WhatsApp."
+    />
+    <meta property="og:image" content="https://tuqueluti.github.io/ffdecoraru-site/assets/brand/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Official Typography: Poppins (Manual p. 11) + Editorial Italic & Technical Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <!-- Top Reading Progress Bar (Aquarela Sublimação Spectrum) -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+    </div>
+
+    <!-- Global Premotio-Style Interactive Click & Drag Right-Edge Scroll Ruler -->
+    <div
+      id="global-scroll-ruler"
+      class="global-scroll-ruler"
+      role="slider"
+      tabindex="-1"
+      aria-label="Régua interativa de navegação da página"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      title="Clique ou arraste para navegar pela página inteira"
+    >
+      <canvas id="global-ruler-canvas" class="global-scroll-ruler__canvas"></canvas>
+    </div>
+    <div id="global-ruler-tooltip" class="global-ruler-tooltip" hidden aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         SIGNATURE OPENING: OFFICIAL TRIPLE-SYSTEM LOGO + ATELIER BRUSH REVEAL
+         ====================================================================== -->
+    <div id="brush-stage" class="brush-stage is-active" role="region" aria-label="Abertura animada FF Decoraru">
+      <canvas id="brush-canvas" class="brush-canvas"></canvas>
+
+      <div id="brush-logo-card" class="brush-logo-card">
+        <div class="brush-logo-stack">
+          <img
+            id="brush-logo-gold"
+            src="./assets/brand/logo-vertical-dark-gold.svg"
+            alt="FF Decoraru Personalizados e Brindes"
+            width="280"
+            height="224"
+            class="brush-logo-card__img"
+            fetchpriority="high"
+          />
+          <img
+            id="brush-logo-sublimacao"
+            src="./assets/brand/logo-vertical-dark-sublimacao.svg"
+            alt="FF Decoraru Edição Pintura Sublimação"
+            width="280"
+            height="224"
+            class="brush-logo-card__img brush-logo-card__img--overlay"
+          />
+        </div>
+        <p class="brush-logo-card__tagline">Personalizados &amp; Sublimação • Araranguá, SC</p>
+        <div class="brush-progress" aria-hidden="true">
+          <div class="brush-progress__track">
+            <div id="brush-progress-fill" class="brush-progress__fill"></div>
+          </div>
+          <span id="brush-progress-num" class="brush-progress__num">0%</span>
+        </div>
+      </div>
+
+      <!-- Sculpted SVG Atelier Flat Brush (Ouro Mel + Espectro Aquarela) -->
+      <div id="brush-actor" class="brush-actor" aria-hidden="true">
+        <svg viewBox="0 0 240 240" width="220" height="220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="paintTip" x1="10" y1="10" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EE6C4D" />
+              <stop offset="48%" stop-color="#C69244" />
+              <stop offset="100%" stop-color="#199FB1" />
+            </linearGradient>
+            <linearGradient id="bristleBase" x1="36" y1="36" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBF6EE" />
+              <stop offset="100%" stop-color="#C69244" />
+            </linearGradient>
+            <linearGradient id="goldFerrule" x1="72" y1="92" x2="118" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8A611E" />
+              <stop offset="45%" stop-color="#F3E5CD" />
+              <stop offset="75%" stop-color="#C69244" />
+              <stop offset="100%" stop-color="#6F4C14" />
+            </linearGradient>
+            <linearGradient id="woodHandle" x1="105" y1="125" x2="215" y2="205" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3A251B" />
+              <stop offset="40%" stop-color="#5C3A29" />
+              <stop offset="100%" stop-color="#261B15" />
+            </linearGradient>
+          </defs>
+          <path d="M16 44C10 24 24 10 44 16L84 48L48 84L16 44Z" fill="url(#paintTip)" />
+          <path d="M32 56L56 32L98 66L66 98L32 56Z" fill="url(#bristleBase)" />
+          <path
+            d="M26 36L68 74M34 26L76 66M44 22L84 60M22 46L62 82"
+            stroke="#FFF4E4"
+            stroke-opacity="0.45"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M64 96L96 64L124 94L94 124L64 96Z"
+            fill="url(#goldFerrule)"
+            stroke="#593B0E"
+            stroke-width="1.5"
+          />
+          <path d="M72 103L103 72M80 111L111 80" stroke="#4D330C" stroke-opacity="0.45" stroke-width="1.6" />
+          <path
+            d="M94 124L124 94L222 198C229 205 228 217 221 223C215 229 203 229 196 222L94 124Z"
+            fill="url(#woodHandle)"
+          />
+          <path d="M118 108L212 206" stroke="#F3E5CD" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <button id="brush-skip-btn" type="button" class="brush-skip-btn">
+        Pular abertura &#8629;
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         AUTO-HIDING CHAPTER-TRACKING HEADER (Official Horizontal Vector Lockup)
+         ====================================================================== -->
+    <header id="site-header" class="site-header">
+      <div class="container site-header__inner">
+        <a href="#topo" class="brand-link" aria-label="FF Decoraru Início">
+          <img
+            src="./assets/brand/logo-header-gold.svg"
+            alt="FF Decoraru Personalizados e Brindes"
+            width="174"
+            height="50"
+            data-critical
+            class="brand-link__logo"
+          />
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação por capítulos">
+          <a href="#galeria-categorias" data-scroll-story-cats class="main-nav__link">Categorias 3D</a>
+          <a href="#como-funciona" class="main-nav__link main-nav__link--sublimacao">Personalizar c/ IA</a>
+          <a href="#medidas" class="main-nav__link">Formatos</a>
+          <a href="#atacado" class="main-nav__link">Atacado</a>
+          <a href="#catalogo" class="main-nav__link">Catálogo (41)</a>
+          <a href="#instagram" class="main-nav__link">Instagram</a>
+          <a href="#contato" class="main-nav__link">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="paint-replay-btn"
+            data-replay-brush
+            title="Repetir animação do pincel pintando o site"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18.37 2.63a2.12 2.12 0 0 1 3 3L14 13l-4 1 1-4 7.37-7.37Z" />
+              <path d="M9 14c-2.5 0-4.5 1.5-5 4-.3 1.4-1.2 2-2 2 1.2 1.3 3 2 5 2 3.3 0 6-2.2 6-5 0-1.1-.4-2.2-1-3" />
+            </svg>
+            <span>Pintar tela</span>
+          </button>
+
+          <a
+            href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--instagram btn--sm"
+            aria-label="Abrir perfil oficial @ffdecoraru no Instagram"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4.5" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>@ffdecoraru</span>
+          </a>
+
+          <a
+            href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20equipe%20FF%20Decoraru!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento%20personalizado."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--sm"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01Zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Abrir menu de navegação"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer__panel" role="dialog" aria-label="Menu mobile">
+        <div>
+          <div class="mobile-drawer__head">
+            <img
+              src="./assets/brand/logo-header-gold.svg"
+              alt="FF Decoraru Personalizados e Brindes"
+              width="148"
+              height="42"
+            />
+            <button id="mobile-drawer-close" type="button" class="mobile-menu-btn" aria-label="Fechar menu">
+              &#10005;
+            </button>
+          </div>
+          <nav class="mobile-drawer__links" aria-label="Links mobile">
+            <a href="#galeria-categorias" data-scroll-story-cats class="mobile-drawer__link">02 • Galeria Dinâmica 3D <span>&rarr;</span></a>
+            <a href="#como-funciona" class="mobile-drawer__link">03 • Personalizar Produto c/ IA <span>&rarr;</span></a>
+            <a href="#medidas" class="mobile-drawer__link">04 • Retrato, Paisagem &amp; Medidas <span>&rarr;</span></a>
+            <a href="#atacado" class="mobile-drawer__link">05 • Simulador de Lotes Atacado <span>&rarr;</span></a>
+            <a href="#catalogo" class="mobile-drawer__link">06 • Catálogo Completo (41 itens) <span>&rarr;</span></a>
+            <a href="#instagram" class="mobile-drawer__link">07 • Instagram @ffdecoraru <span>&rarr;</span></a>
+            <a href="#contato" class="mobile-drawer__link">08 • Contato e Fechamento <span>&rarr;</span></a>
+          </nav>
+        </div>
+
+        <div class="mobile-drawer__ctas">
+          <button type="button" class="btn btn--ghost" data-replay-brush>
+            Repetir pintura do pincel
+          </button>
+          <a
+            href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--instagram"
+          >
+            Seguir @ffdecoraru no Instagram
+          </a>
+          <a
+            href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20equipe%20FF%20Decoraru!%20Vim%20pelo%20site%20e%20quero%20atendimento%20personalizado."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+          >
+            WhatsApp +55 48 9643-2012
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main id="conteudo-principal">
+      <!-- ====================================================================
+           CHAPTERS 01 & 02: PREMOTIO-INSPIRED 3D STICKY STORY STAGE
+           ==================================================================== -->
+      <div id="topo"></div>
+      <div id="story-experience" class="story-room">
+        <span id="galeria-categorias" class="story-anchor-mark" aria-hidden="true"></span>
+
+        <div id="story-stage" class="story-stage">
+          <canvas id="story-webgl-canvas" class="story-webgl-canvas"></canvas>
+          <canvas id="story-edge-ruler" class="story-edge-ruler" aria-hidden="true"></canvas>
+          <div id="story-card-tooltip" class="story-card-tooltip" hidden aria-hidden="true"></div>
+
+          <!-- LAYER 1: SCATTERED 3D HERO -->
+          <section id="story-layer-hero" class="story-layer story-hero is-on" aria-label="Apresentação FF Decoraru">
+            <div class="container story-hero__frame">
+              <h1 class="story-hero__split-h1">
+                <span class="story-hero__col story-hero__col--left">
+                  <span class="line-mask"><span data-hero-line>Sua marca</span></span>
+                  <span class="line-mask"><span data-hero-line>já existe.</span></span>
+                </span>
+
+                <span class="story-hero__col story-hero__col--right">
+                  <span class="line-mask"><span data-hero-line>Agora dê</span></span>
+                  <span class="line-mask">
+                    <span data-hero-line class="story-hero__paren-line">
+                      vida em (<span class="paren-marquee" aria-label="cangas, brindes, toalhas, bolsas, quadros">
+                        <span class="paren-marquee__track">
+                          <span>tecido</span>
+                          <span>cangas</span>
+                          <span>brindes</span>
+                          <span>toalhas</span>
+                          <span>bolsas</span>
+                          <span>quadros</span>
+                          <span aria-hidden="true">tecido</span>
+                        </span>
+                      </span>)
+                    </span>
+                  </span>
+                </span>
+              </h1>
+
+              <div class="story-hero__void" aria-hidden="true"></div>
+
+              <div class="story-hero__bottom">
+                <div class="story-hero__notes">
+                  <div class="line-mask">
+                    <p data-hero-sub class="story-hero__note">
+                      <strong>Personalizados &amp; Sublimação Total.</strong> Passe o mouse pelos produtos ao redor e role para unir toda a coleção por categoria.
+                    </p>
+                  </div>
+                  <div class="line-mask">
+                    <p data-hero-sub class="story-hero__note">
+                      <strong>Acabamento de presente.</strong> Produzimos a partir de 10 unidades em Araranguá, SC, com designer na equipe e envio para todo o Brasil.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="line-mask">
+                  <div data-hero-sub class="story-hero__actions">
+                    <a href="#galeria-categorias" data-scroll-story-cats class="btn btn--primary">
+                      Unir produtos por categoria &darr;
+                    </a>
+                    <a
+                      href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20equipe%20FF%20Decoraru!%20Vim%20pelo%20novo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20personalizado."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn--whatsapp"
+                    >
+                      Atendimento +55 48 9643-2012
+                    </a>
+                    <a
+                      href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn--ghost"
+                    >
+                      @ffdecoraru
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LAYER 2: 50% CYLINDRICAL DRUM CONVERGENCE CAPTION -->
+          <div id="story-union-badge" class="story-union-badge" aria-hidden="true">
+            <span class="story-union-badge__dot"></span>
+            <span>Personalizados Ouro &amp; Sublimação Colorida • 41 produtos em 10 categorias</span>
+          </div>
+
+          <!-- LAYER 3: 100% TILTED MASONRY WALL BRIDGE -->
+          <section id="story-layer-bridge" class="story-layer story-bridge" aria-label="Introdução às categorias">
+            <div class="container story-bridge__grid">
+              <div class="story-bridge__spacer" aria-hidden="true"></div>
+              <div class="story-bridge__content">
+                <span class="section-kicker">Coleção Oficial 2026</span>
+                <h2 class="story-bridge__title">
+                  Duas frentes, <span class="serif-accent">um só cuidado</span> em cada peça.
+                </h2>
+                <p class="story-bridge__lead">
+                  Da linha corporativa em Ouro Mel à estamparia solar de borda a borda em Sublimação. Continue rolando para abrir cada categoria animada ao vivo.
+                </p>
+                <div class="story-bridge__btns">
+                  <button type="button" class="btn btn--primary" data-scroll-story-cats>
+                    Explorar por categoria &darr;
+                  </button>
+                  <a href="#como-funciona" class="btn btn--ghost">
+                    Abrir Estúdio Interativo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LAYER 4: DYNAMIC SCROLL-COUPLED CATEGORY GALLERY -->
+          <section
+            id="story-layer-categories"
+            class="story-layer story-cats"
+            aria-label="Galeria dinâmica de produtos por categoria"
+          >
+            <div class="container story-cats__layout">
+              <div class="story-cats__nav-col">
+                <canvas id="story-cat-ruler" class="story-cats__ruler" aria-hidden="true"></canvas>
+
+                <div class="story-cats__list-wrap">
+                  <span id="story-cat-arrow" class="story-cats__arrow" aria-hidden="true">&rarr;</span>
+                  <ul id="story-cat-list" class="story-cats__list"></ul>
+                </div>
+
+                <div id="story-cat-mobile-strip" class="story-cats__mobile-strip" aria-label="Categorias"></div>
+              </div>
+
+              <div class="story-cats__showcase">
+                <div id="dcat-header" class="dcat-header"></div>
+                <div id="dcat-cards-grid" class="dcat-cards-grid" data-lenis-prevent></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           CHAPTER 03: CLEAN PREMOTIO-STYLE AI PERSONALIZATION STUDIO + LOGO UPLOAD
+           Side-by-side 2-card architecture (Zero overlapping cards)
+           ==================================================================== -->
+      <section id="como-funciona" class="studio-section" aria-labelledby="studio-heading">
+        <div class="container">
+          <div class="ai-studio-header" data-reveal>
+            <div>
+              <span class="section-kicker">Capítulo 03 • Estúdio de Personalização com IA</span>
+              <h2 id="studio-heading" class="ai-studio-header__title">
+                Suba sua logo. <span class="ai-studio-header__arrow">&rarr;</span> <span class="serif-accent">Veja na peça real.</span>
+              </h2>
+            </div>
+
+            <div class="ai-studio-header__right">
+              <p class="ai-studio-header__lead">
+                Envie sua marca em PNG, SVG ou JPG e gere imagens em alta definição dos nossos produtos já personalizados nas dobras e na trama real do tecido.
+              </p>
+              <div class="ai-capability-pills">
+                <span class="ai-capability-pill">
+                  <span class="ai-capability-pill__spark" aria-hidden="true">&#10022;</span>
+                  <span>Upload de Logo + Recorte JPG</span>
+                </span>
+                <span class="ai-capability-pill">
+                  <span class="ai-capability-pill__spark" aria-hidden="true">&#10022;</span>
+                  <span>Sublimação 3D nas Fibras</span>
+                </span>
+                <span class="ai-capability-pill">
+                  <span class="ai-capability-pill__spark" aria-hidden="true">&#10022;</span>
+                  <span>Download PNG + WhatsApp</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-studio-deck" data-reveal>
+            <!-- LEFT STANDALONE CARD: AI Assistant + Client Logo Upload (Premotio × Agent style) -->
+            <div class="ai-agent-panel" role="region" aria-label="Upload de logo e assistente de personalização com IA">
+              <div class="ai-agent-panel__top">
+                <div class="ai-agent-panel__brand">
+                  <img
+                    src="./assets/brand/symbol-sublimacao.svg"
+                    alt="Monograma FF Decoraru Sublimação"
+                    width="20"
+                    height="20"
+                  />
+                  <span>FF Decoraru &times; Estúdio IA</span>
+                </div>
+                <span class="ai-agent-panel__status">IA Conectada</span>
+              </div>
+
+              <!-- Client Logo Upload Dropzone -->
+              <div class="ai-logo-uploader">
+                <label for="ai-logo-file-input" id="ai-logo-dropzone" class="ai-logo-dropzone">
+                  <span class="ai-logo-preview-box">
+                    <img
+                      id="ai-logo-preview-img"
+                      src="./assets/brand/logo-vertical-light-gold.svg"
+                      alt="Prévia da logo enviada para estampar nos produtos"
+                      width="42"
+                      height="42"
+                    />
+                  </span>
+                  <span class="ai-logo-dropzone__info">
+                    <span id="ai-logo-filename" class="ai-logo-dropzone__title">Suba a logo da sua marca</span>
+                    <span id="ai-logo-hint" class="ai-logo-dropzone__hint">
+                      Arraste PNG, SVG ou JPG • <span class="ai-logo-dropzone__action">Escolher arquivo</span>
+                    </span>
+                  </span>
+                </label>
+                <input
+                  id="ai-logo-file-input"
+                  type="file"
+                  accept="image/png,image/svg+xml,image/jpeg,image/webp"
+                  class="sr-only"
+                />
+
+                <div class="ai-logo-helpers">
+                  <button
+                    id="ai-logo-bg-toggle"
+                    type="button"
+                    class="ai-mini-chip is-active"
+                    aria-pressed="true"
+                    title="Remove automaticamente fundos brancos quadrados de arquivos JPG"
+                  >
+                    Recortar fundo branco
+                  </button>
+                  <div class="ai-demo-logos" role="group" aria-label="Logos de demonstração">
+                    <button type="button" class="ai-mini-chip is-active" data-demo-logo="resort-selo">Demo Resort</button>
+                    <button type="button" class="ai-mini-chip" data-demo-logo="ff-ouro">Demo Ouro</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clean Premotio-Style Chat & Tool Execution Feed -->
+              <div id="ai-chat-feed" class="ai-chat-feed">
+                <div id="ai-user-bubble" class="ai-chat-bubble-user">
+                  Estampar logo em aquarela costeira na Canga Praia
+                </div>
+
+                <div class="ai-tool-exec">
+                  <img
+                    id="ai-tool-thumb"
+                    src="./assets/studio-bases/base-canga.webp"
+                    alt="Miniatura do produto gerado com IA"
+                    width="38"
+                    height="38"
+                    class="ai-tool-exec__thumb"
+                  />
+                  <div class="ai-tool-exec__meta">
+                    <span id="ai-tool-cmd" class="ai-tool-exec__cmd">ffdecoraru / gerar_mockup_ia</span>
+                    <span id="ai-tool-desc" class="ai-tool-exec__desc">Sublimação 1024px pronta nas dobras</span>
+                  </div>
+                </div>
+
+                <div id="ai-quick-prompts" class="ai-quick-prompts" aria-label="Estilos rápidos para a IA">
+                  <button type="button" class="ai-mini-chip" data-ai-quick="aquarela coral de verão">Aquarela coral</button>
+                  <button type="button" class="ai-mini-chip" data-ai-quick="azul marinho ondas costeiras">Ondas marinho</button>
+                  <button type="button" class="ai-mini-chip" data-ai-quick="padrão monograma repetido">Monograma</button>
+                  <button type="button" class="ai-mini-chip" data-ai-quick="minimalista executivo algodão cru">Executivo cru</button>
+                </div>
+              </div>
+
+              <!-- Clean Hairline Prompt Bar + Primary Generate Button -->
+              <div class="ai-prompt-stack">
+                <form id="ai-prompt-form" class="ai-prompt-form">
+                  <label class="sr-only" for="ai-prompt-input">Descreva cores ou estilo de arte para a IA</label>
+                  <input
+                    id="ai-prompt-input"
+                    type="text"
+                    class="ai-prompt-form__input"
+                    placeholder="Descreva cor ou estilo (ex: azul marinho ondas)..."
+                  />
+                  <button
+                    type="submit"
+                    class="ai-prompt-form__send"
+                    aria-label="Aplicar prompt de estilo"
+                    title="Aplicar estilo na geração"
+                  >
+                    &#8629;
+                  </button>
+                </form>
+
+                <button id="ai-generate-btn" type="button" class="ai-generate-btn">
+                  <span class="ai-generate-btn__spark" aria-hidden="true">&#10022;</span>
+                  <span id="ai-generate-btn-label">Gerar Produto com Minha Logo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT STANDALONE CARD: Clean Premotio Studio App Window -->
+            <div class="studio-app" role="region" aria-label="Janela de visualização do produto personalizado com IA">
+              <div class="studio-app__topbar">
+                <div class="studio-app__brand">
+                  <img
+                    id="studio-topbar-logo"
+                    src="./assets/brand/logo-header-sublimacao.svg"
+                    alt="FF Decoraru Estúdio IA"
+                    width="104"
+                    height="30"
+                    class="studio-app__brand-logo"
+                  />
+                  <span id="studio-project-meta" class="studio-app__project-name">Mockup IA 1024px</span>
+                </div>
+
+                <div id="studio-view-switch" class="studio-view-pills" role="group" aria-label="Comparar antes e depois da personalização">
+                  <button type="button" class="studio-view-pill is-active" data-sview="ai" aria-pressed="true">
+                    Com Sua Logo (IA)
+                  </button>
+                  <button type="button" class="studio-view-pill" data-sview="blank" aria-pressed="false">
+                    Peça em Branco
+                  </button>
+                </div>
+
+                <div class="studio-app__top-actions">
+                  <button id="studio-download-btn" type="button" class="studio-download-btn">
+                    <span>Baixar PNG</span>
+                    <span aria-hidden="true">&#8595;</span>
+                  </button>
+                  <a
+                    id="studio-approve-wa"
+                    href="https://wa.me/554896432012"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="studio-app__export-btn"
+                  >
+                    <span>Orçar no WhatsApp</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="studio-app__workspace">
+                <!-- Left Column: Product Templates -->
+                <aside class="studio-app__sidebar" aria-label="Produtos disponíveis para personalização com IA">
+                  <div id="studio-line-tabs" class="studio-line-tabs">
+                    <button type="button" class="studio-line-tab is-active" data-sline="todas">Todas</button>
+                    <button type="button" class="studio-line-tab" data-sline="sublimacao">Sublimação</button>
+                    <button type="button" class="studio-line-tab" data-sline="personalizados">Ouro B2B</button>
+                  </div>
+                  <div id="studio-preset-grid" class="studio-preset-grid"></div>
+                </aside>
+
+                <!-- Center Column: Photorealistic AI Sublimation Stage (Zero Overlap) -->
+                <div class="studio-app__center">
+                  <div class="studio-canvas-toolbar">
+                    <span class="studio-variation-badge">
+                      <img
+                        id="studio-variation-icon"
+                        src="./assets/brand/symbol-sublimacao.svg"
+                        alt="Selo da frente de marca FF Decoraru"
+                        width="14"
+                        height="14"
+                      />
+                      <span id="studio-variation-text">Variação 03 • Pintura Colorida</span>
+                    </span>
+                    <button id="studio-zoom-btn" type="button" class="studio-zoom-pill">
+                      Zoom trama 135%
+                    </button>
+                  </div>
+
+                  <div id="studio-canvas-frame" class="studio-canvas-frame">
+                    <div id="studio-canvas-product" class="studio-canvas-product">
+                      <img
+                        id="studio-canvas-img"
+                        src="./assets/studio-bases/base-canga.webp"
+                        alt="Canga Praia 85x135 personalizada com a logo enviada"
+                        width="420"
+                        height="420"
+                      />
+                      <div id="studio-ai-loader" class="studio-ai-loader" aria-hidden="true">
+                        <span id="studio-ai-loader-text" class="studio-ai-loader__pill">
+                          &#10022; Sublimando sua logo no tecido...
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="studio-toast-pill" class="studio-toast-pill" aria-live="polite">
+                    <span aria-hidden="true">&#10022;</span>
+                    <span id="studio-toast-text">
+                      <strong>Canga Praia 85x135</strong> personalizada com IA em alta definição
+                    </span>
+                  </div>
+
+                  <div id="studio-steps-strip" class="studio-steps-strip" aria-label="Etapas do estúdio IA">
+                    <div class="studio-step-chip is-done" data-ai-step="1">
+                      <span class="studio-step-chip__num">01</span>
+                      <span>Subir Logo</span>
+                    </div>
+                    <div class="studio-step-chip is-done" data-ai-step="2">
+                      <span class="studio-step-chip__num">02</span>
+                      <span>Gerar c/ IA</span>
+                    </div>
+                    <div class="studio-step-chip" data-ai-step="3">
+                      <span class="studio-step-chip__num">03</span>
+                      <span>Ajustar Arte</span>
+                    </div>
+                    <div class="studio-step-chip" data-ai-step="4">
+                      <span class="studio-step-chip__num">04</span>
+                      <span>Pedir Lote</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Clean Minimal Inspector -->
+                <aside class="studio-app__inspector" aria-label="Controles de arte, posição, cores e lote">
+                  <div class="inspector-group">
+                    <div class="inspector-label">
+                      <span>Estilo de Arte IA</span>
+                      <span>Estampa</span>
+                    </div>
+                    <div id="studio-style-list" class="inspector-style-list" role="group" aria-label="Estilo da arte gerada">
+                      <button type="button" class="inspector-style-btn is-active" data-sstyle="aquarela">Aquarela &amp; Botânica</button>
+                      <button type="button" class="inspector-style-btn" data-sstyle="ondas">Ondas Costeiras</button>
+                      <button type="button" class="inspector-style-btn" data-sstyle="executivo">Executivo Minimalista</button>
+                      <button type="button" class="inspector-style-btn" data-sstyle="pattern">Padrão Monograma</button>
+                      <button type="button" class="inspector-style-btn" data-sstyle="esportivo">Geométrico Esportivo</button>
+                    </div>
+                  </div>
+
+                  <div class="inspector-group">
+                    <div class="inspector-label">
+                      <span>Posição da Logo</span>
+                      <span>Área</span>
+                    </div>
+                    <div id="studio-placement-row" class="inspector-placement-row" role="group" aria-label="Posição da logo na peça">
+                      <button type="button" class="inspector-place-btn is-active" data-splace="central">Central</button>
+                      <button type="button" class="inspector-place-btn" data-splace="peito">Canto / Peito</button>
+                      <button type="button" class="inspector-place-btn" data-splace="amplo">Destaque</button>
+                    </div>
+                  </div>
+
+                  <div class="inspector-group">
+                    <div class="inspector-label">
+                      <span>Paleta Oficial</span>
+                      <span>Manual FF</span>
+                    </div>
+                    <div id="studio-swatches" class="inspector-swatches"></div>
+                  </div>
+
+                  <div class="inspector-group">
+                    <label class="inspector-label" for="studio-subtitle-input">
+                      <span>Legenda Opcional</span>
+                      <span>Texto</span>
+                    </label>
+                    <input
+                      id="studio-subtitle-input"
+                      type="text"
+                      maxlength="28"
+                      value=""
+                      placeholder="Ex: Verão 2026 ou Congresso..."
+                      class="inspector-input"
+                    />
+                  </div>
+
+                  <div class="inspector-group">
+                    <div class="inspector-label">
+                      <span>Tiragem do Lote</span>
+                      <span>Atacado</span>
+                    </div>
+                    <div id="studio-qty-pills" class="inspector-qty-pills">
+                      <button type="button" class="inspector-qty-btn" data-sqty="10">10 un.</button>
+                      <button type="button" class="inspector-qty-btn is-active" data-sqty="50">50 un.</button>
+                      <button type="button" class="inspector-qty-btn" data-sqty="100">100 un.</button>
+                      <button type="button" class="inspector-qty-btn" data-sqty="300">300+</button>
+                    </div>
+                    <div id="studio-price-summary" class="inspector-price-summary">
+                      <span>50 un.</span>
+                      <strong>R$ 49,90/un.</strong>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 04: PORTRAIT / LANDSCAPE INTERACTIVE FORMAT STAGE (Premotio #export)
+           ==================================================================== -->
+      <section id="medidas" class="guides-section" aria-labelledby="guides-heading">
+        <div class="container">
+          <div data-reveal style="margin-bottom: 1.75rem">
+            <span class="section-kicker">Capítulo 04 • Formatos, Orientação e Escala Real</span>
+            <h2 id="guides-heading" class="section-title">
+              Quadros em retrato ou paisagem, lenços e <span class="serif-accent">grades Dryfit.</span>
+            </h2>
+          </div>
+
+          <!-- Premotio #export-style Portrait / Landscape Morphing Frame Stage -->
+          <div class="format-exporter" data-reveal>
+            <div class="format-exporter__controls">
+              <h3 class="format-exporter__headline">
+                Sua arte pronta.
+                <span class="format-exporter__headline-muted">&rarr; Em retrato ou paisagem.</span>
+              </h3>
+
+              <!-- Row 1: Portrait vs Landscape Orientation Toggle -->
+              <div class="format-control-row">
+                <span class="format-control-row__label">Orientação</span>
+                <div id="frame-orientation-switch" class="app-switch" role="group" aria-label="Orientação do quadro">
+                  <button type="button" class="app-switch__pill is-active" data-forient="retrato" aria-pressed="true">
+                    <span class="orient-icon orient-icon--portrait" aria-hidden="true"></span>
+                    <span>Retrato (Vertical)</span>
+                  </button>
+                  <button type="button" class="app-switch__pill" data-forient="paisagem" aria-pressed="false">
+                    <span class="orient-icon orient-icon--landscape" aria-hidden="true"></span>
+                    <span>Paisagem (Horizontal)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2: Complete Frame vs Replacement Velcro Canvas -->
+              <div class="format-control-row">
+                <span class="format-control-row__label">Sistema</span>
+                <div id="frame-type-switch" class="app-switch" role="group" aria-label="Tipo de quadro ou tela">
+                  <button type="button" class="app-switch__pill is-active" data-frame-type="quadros-personalizados" aria-pressed="true">
+                    Quadro Borda Infinita
+                  </button>
+                  <button type="button" class="app-switch__pill" data-frame-type="tela-personalizada" aria-pressed="false">
+                    Tela Avulsa (Velcro)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 3: Ratio Family & Wall Scale View -->
+              <div class="format-control-row">
+                <span class="format-control-row__label">Proporção</span>
+                <div id="frame-ratio-switch" class="app-switch" role="group" aria-label="Filtrar família de proporção">
+                  <button type="button" class="app-switch__pill is-active" data-fratio="todos">Todas (14)</button>
+                  <button type="button" class="app-switch__pill" data-fratio="classico">Clássicas</button>
+                  <button type="button" class="app-switch__pill" data-fratio="panoramico">1:2 Amplas</button>
+                  <button type="button" class="app-switch__pill" data-fratio="galeria">1:3 Galeria</button>
+                </div>
+              </div>
+
+              <div class="format-control-row">
+                <span class="format-control-row__label">Ambiente</span>
+                <div id="frame-scene-switch" class="app-switch" role="group" aria-label="Modo de visualização">
+                  <button type="button" class="app-switch__pill is-active" data-fscene="estudio">Guias de Escala</button>
+                  <button type="button" class="app-switch__pill" data-fscene="parede">Parede + Sofá 2,00m</button>
+                </div>
+                <div id="frame-art-switch" class="format-art-thumbs" aria-label="Trocar arte de exemplo"></div>
+              </div>
+
+              <!-- All 14 Real Sizes dynamically flipped between Portrait and Landscape -->
+              <div id="frame-size-switch" class="morph-exporter__sizes" role="group" aria-label="14 medidas de quadros e telas"></div>
+
+              <div class="morph-exporter__footer">
+                <div>
+                  <span id="frame-morph-dim" style="display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted)">
+                    60 &times; 80 cm • Retrato (Vertical) • Quadro Completo Borda Infinita
+                  </span>
+                  <strong id="frame-morph-price" class="morph-exporter__price">R$ 209,90/peça</strong>
+                </div>
+                <a
+                  id="frame-morph-wa"
+                  href="https://wa.me/554896432012"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp"
+                >
+                  Pedir esse formato no WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Morphing Aspect-Ratio Stage -->
+            <div id="format-stage-box" class="format-stage">
+              <div id="format-ghost-portrait" class="format-ghost format-ghost--portrait is-highlighted" aria-hidden="true"></div>
+              <div class="format-ghost format-ghost--square" aria-hidden="true"></div>
+              <div id="format-ghost-landscape" class="format-ghost format-ghost--landscape" aria-hidden="true"></div>
+
+              <div class="frame-morph-wrap">
+                <span id="frame-dim-top" class="frame-dim-top">60 cm</span>
+                <div id="frame-morph-box" class="frame-morph-box">
+                  <img
+                    id="frame-morph-img"
+                    src="./assets/products/tela-personalizada.webp?v=4k"
+                    alt="Simulação proporcional de quadro borda infinita em retrato ou paisagem"
+                    width="320"
+                    height="240"
+                    loading="lazy"
+                  />
+                </div>
+                <span id="frame-dim-side" class="frame-dim-side">80 cm</span>
+              </div>
+
+              <!-- Proportional 2.00m Sofa Silhouette for Wall Mode -->
+              <div class="format-sofa-ref" aria-hidden="true">
+                <svg class="format-sofa-ref__svg" viewBox="0 0 300 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="24" y="10" width="124" height="28" rx="7" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08" />
+                  <rect x="152" y="10" width="124" height="28" rx="7" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08" />
+                  <rect x="8" y="22" width="16" height="28" rx="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14" />
+                  <rect x="276" y="22" width="16" height="28" rx="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14" />
+                  <rect x="20" y="36" width="260" height="14" rx="5" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14" />
+                  <line x1="34" y1="50" x2="34" y2="59" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="266" y1="50" x2="266" y2="59" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span class="format-sofa-ref__caption">&larr; Referência proporcional: Sofá 2,00 m (200 cm) &rarr;</span>
+              </div>
+
+              <span id="format-stage-meta" class="format-stage__meta-pill">
+                Retrato (Vertical) • Área 0,48 m² • Fixação c/ velcro
+              </span>
+            </div>
+          </div>
+
+          <div class="guides-grid">
+            <div class="guide-panel" data-reveal>
+              <div>
+                <h3>Escala Real dos Lenços e Bandanas</h3>
+                <p class="guide-panel__lead">
+                  Toque em uma medida para comparar a proporção exata entre os quadrados de 40 a 90 cm, a echarpe 30x160 cm e a bandana diagonal.
+                </p>
+              </div>
+              <div id="scarf-scale-controls" class="scale-controls"></div>
+              <div id="scarf-scale-svg" class="scarf-svg-box"></div>
+              <div id="scarf-scale-detail" class="scale-detail"></div>
+            </div>
+
+            <div class="guide-panel" data-reveal>
+              <div>
+                <h3>Tabelas de Medidas: Camisetas e Fardamentos</h3>
+                <p class="guide-panel__lead">
+                  Grades disponíveis em Dryfit Liso ou Dryfit Colmeia para manga curta, gola V, raglan, manga longa e kits esportivos (pedido mínimo: 10 unidades).
+                </p>
+              </div>
+              <div id="shirt-size-tabs" class="size-tabs" role="tablist" aria-label="Grades de tamanhos de camisetas"></div>
+              <div id="shirt-size-panel"></div>
+
+              <div class="shirt-highlights">
+                <div>
+                  <strong>Vai montar uniforme ou evento com tamanhos variados?</strong>
+                  <div style="font-size: var(--text-xs); color: var(--ink-muted)">
+                    Você pode mesclar tamanhos dentro do pedido mínimo da linha.
+                  </div>
+                </div>
+                <a href="#catalogo" data-jump-category="camisetas" class="btn btn--primary btn--sm">
+                  Ver linha Dryfit
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 05: INTERACTIVE WHOLESALE LOT SWITCHER (Rolling Digits)
+           ==================================================================== -->
+      <section id="atacado" class="wholesale-section" aria-labelledby="wholesale-heading">
+        <div class="container">
+          <div class="wholesale-head" data-reveal>
+            <span class="section-kicker">Capítulo 05 • Economia Progressiva B2B &amp; Eventos</span>
+            <h2 id="wholesale-heading" class="section-title">
+              Quanto maior a tiragem, <span class="serif-accent">menor o valor unitário.</span>
+            </h2>
+            <p class="section-subtitle" style="margin-inline: auto">
+              Alterne a faixa abaixo para comparar como o preço unitário cai automaticamente nas principais linhas corporativas e de sublimação.
+            </p>
+          </div>
+
+          <div class="wholesale-switch-row" data-reveal>
+            <div id="wholesale-tier-switch" class="app-switch" role="radiogroup" aria-label="Selecionar faixa de quantidade">
+              <button type="button" role="radio" aria-checked="false" class="app-switch__pill" data-wtier="0">10–49 un.</button>
+              <button type="button" role="radio" aria-checked="false" class="app-switch__pill" data-wtier="1">50–99 un.</button>
+              <button type="button" role="radio" aria-checked="true" class="app-switch__pill is-active" data-wtier="2">100–199 un.</button>
+              <button type="button" role="radio" aria-checked="false" class="app-switch__pill" data-wtier="3">200–299 un.</button>
+              <button type="button" role="radio" aria-checked="false" class="app-switch__pill" data-wtier="4">300+ un. (Atacado)</button>
+            </div>
+          </div>
+
+          <div id="wholesale-cards-grid" class="wholesale-cards-grid" data-reveal></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 06: COMPLETE SEARCHABLE 2026 CATALOG (ALL 41 PRODUCTS)
+           ==================================================================== -->
+      <section id="catalogo" class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="catalog-header" data-reveal>
+            <div>
+              <span class="section-kicker">Capítulo 06 • Grade Completa (41 Produtos)</span>
+              <h2 id="catalog-heading" class="section-title">
+                Explore todos os itens, faixas e <span class="serif-accent">chame no WhatsApp.</span>
+              </h2>
+              <p class="section-subtitle">
+                Filtre por linha ou pesquise por medida e tecido. Cada produto conta com simulador de lote e botão direto para o atendimento personalizado no número +55 48 9643-2012.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center">
+              <a
+                href="./assets/catalogo/Catalogo_FF_Decoraru_2026_Interativo.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--ghost"
+              >
+                <span>Abrir Catálogo PDF 2026 (HD)</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                href="./assets/catalogo/Catalogo_FF_Decoraru_2026_Interativo.pdf"
+                download="Catalogo_FF_Decoraru_2026_Interativo_HD.pdf"
+                class="btn btn--primary"
+              >
+                <span>Baixar Catálogo HD</span>
+                <span aria-hidden="true">&#8595;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="catalog-toolbar__top">
+              <div class="search-box">
+                <svg class="search-box__icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6" />
+                  <path d="m14 14 4 4" stroke-linecap="round" />
+                </svg>
+                <label class="sr-only" for="catalog-search">Buscar produto por nome, medida ou tecido</label>
+                <input
+                  id="catalog-search"
+                  type="search"
+                  class="search-box__input"
+                  placeholder="Buscar canga, toalha, 65x65, ecobag, quadro, dryfit..."
+                  autocomplete="off"
+                />
+                <button
+                  id="catalog-search-clear"
+                  type="button"
+                  class="search-box__clear"
+                  aria-label="Limpar busca"
+                  hidden
+                >
+                  &#10005;
+                </button>
+              </div>
+              <span id="catalog-count" class="catalog-count" aria-live="polite">41 produtos exibidos</span>
+            </div>
+
+            <div id="catalog-tabs" class="catalog-tabs" role="tablist" aria-label="Filtrar produtos por categoria"></div>
+          </div>
+
+          <div id="catalog-grid" class="catalog-grid"></div>
+
+          <div id="catalog-empty" class="catalog-empty" hidden>
+            <h3>Nenhum item encontrado para essa busca</h3>
+            <p>Limpe o filtro para ver novamente os 41 produtos do catálogo ou fale direto com nossa equipe se procura uma medida específica.</p>
+            <button id="catalog-reset-btn" type="button" class="btn btn--primary">
+              Mostrar todos os 41 produtos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 07: INSTAGRAM @FFDECORARU (23,8 MIL SEGUIDORES) & FAQ
+           ==================================================================== -->
+      <section id="instagram" class="instagram-section" aria-labelledby="insta-heading">
+        <div class="container">
+          <div class="insta-banner" data-reveal>
+            <div>
+              <span class="section-kicker">Capítulo 07 • Comunidade com mais de 23,8 mil seguidores</span>
+              <h2 id="insta-heading" class="section-title" style="font-size: var(--text-2xl)">
+                Acompanhe a <span class="serif-accent">@ffdecoraru</span> no Instagram.
+              </h2>
+              <p class="section-subtitle" style="margin-bottom: 1.5rem">
+                Veja vídeos das peças saindo da produção em Araranguá, SC, novas coleções de sublimação, kits corporativos e entregas reais pelo Brasil.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+                <a
+                  href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--instagram btn--lg"
+                >
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4.5" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Abrir @ffdecoraru no Instagram</span>
+                </a>
+                <a
+                  href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20FF%20Decoraru!%20Vi%20o%20site%20e%20o%20Instagram%20e%20quero%20or%C3%A7ar%20personalizados."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--lg"
+                >
+                  Chamar no WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="insta-mosaic">
+              <a
+                href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="insta-tile"
+                aria-label="Ver Canga com Saquinho no Instagram @ffdecoraru"
+              >
+                <img src="./assets/products/canga-com-saquinho.webp?v=4k" alt="Canga personalizada com saquinho organizador" width="320" height="320" loading="lazy" />
+              </a>
+              <a
+                href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="insta-tile"
+                aria-label="Ver Ponchos Personalizados no Instagram @ffdecoraru"
+              >
+                <img src="./assets/products/poncho-infantil.webp?v=4k" alt="Poncho infantil personalizado na praia" width="320" height="320" loading="lazy" />
+              </a>
+              <a
+                href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="insta-tile"
+                aria-label="Ver Bolsas Personalizadas no Instagram @ffdecoraru"
+              >
+                <img src="./assets/products/bolsa-35x37.webp?v=4k" alt="Bolsa Oxford estruturada personalizada" width="320" height="320" loading="lazy" />
+              </a>
+              <a
+                href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="insta-tile"
+                aria-label="Ver Toalhas de Praia no Instagram @ffdecoraru"
+              >
+                <img src="./assets/products/toalha-personalizada.webp?v=4k" alt="Toalha de praia personalizada em aquarela" width="320" height="320" loading="lazy" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="duvidas" class="faq-section" aria-labelledby="faq-heading">
+        <div class="container faq-layout">
+          <div data-reveal>
+            <span class="section-kicker">Dúvidas Frequentes</span>
+            <h2 id="faq-heading" class="section-title" style="font-size: var(--text-2xl)">
+              Tudo claro antes de <span class="serif-accent">produzir.</span>
+            </h2>
+            <p class="section-subtitle">
+              Se tiver data marcada para evento ou quiser combinar itens corporativos e de sublimação no mesmo pedido, nossa equipe orienta no WhatsApp.
+            </p>
+          </div>
+
+          <div id="faq-list" class="faq-list" data-reveal>
+            <div class="faq-item is-open">
+              <button type="button" class="faq-item__trigger" aria-expanded="true">
+                <span>Preciso enviar a arte já pronta para impressão?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-item__panel">
+                <div class="faq-item__inner">
+                  <p>
+                    Não precisa. Contamos com designer na própria equipe da FF Decoraru para desenvolver a prévia personalizada com a sua logomarca, paleta de cores, frase ou identidade do evento antes de iniciar a produção.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-item__trigger" aria-expanded="false">
+                <span>Qual é o pedido mínimo de cada produto?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-item__panel">
+                <div class="faq-item__inner">
+                  <p>
+                    A maior parte das linhas (cangas, lenços, toalhas de banho/rosto/fitness/lavabo, ponchos, bolsas estruturadas, nécessaires, sousplat e camisetas Dryfit) parte de 10 unidades. Sacochilas e ecobags têm mínimo de 32 unidades, a toalhinha 20x40 cm parte de 98 unidades, e os kits de higienização, telas e quadros podem ser pedidos por kit ou medida.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-item__trigger" aria-expanded="false">
+                <span>Os quadros borda infinita podem ser usados em retrato e paisagem?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-item__panel">
+                <div class="faq-item__inner">
+                  <p>
+                    Sim. Todas as 14 medidas (de 30x60 cm até 80x160 cm) podem ser produzidas tanto na vertical (Retrato) quanto na horizontal (Paisagem), e você também pode encomendar telas avulsas com velcro para renovar a arte do ambiente quando desejar.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-item__trigger" aria-expanded="false">
+                <span>Posso colocar nomes individuais em nécessaires, toalhas ou camisetas?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-item__panel">
+                <div class="faq-item__inner">
+                  <p>
+                    Sim! Na sublimação peça a peça é possível incluir nomes de formandos, madrinhas, atletas ou colaboradores mantendo a identidade visual do lote. Alinhe a lista de nomes com nosso atendimento no WhatsApp.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 08: PREMOTIO #CONTACT-STYLE FLOATING CARDS FINALE STAGE
+           ==================================================================== -->
+      <section id="closing-parallax-stage" class="closing-parallax-stage" aria-labelledby="closing-stage-heading">
+        <div class="closing-float-card closing-float-card--1" data-closing-card data-depth="26" data-rot="-8" aria-hidden="true">
+          <img src="./assets/products/canga-personalizada.webp?v=4k" alt="Canga personalizada na praia" width="220" height="275" loading="lazy" />
+        </div>
+        <div class="closing-float-card closing-float-card--2" data-closing-card data-depth="32" data-rot="9" aria-hidden="true">
+          <img src="./assets/products/bolsa-35x37.webp?v=4k" alt="Bolsa personalizada Oxford" width="220" height="275" loading="lazy" />
+        </div>
+        <div class="closing-float-card closing-float-card--3" data-closing-card data-depth="22" data-rot="6" aria-hidden="true">
+          <img src="./assets/products/canga-com-saquinho.webp?v=4k" alt="Canga com saquinho organizador" width="220" height="275" loading="lazy" />
+        </div>
+        <div class="closing-float-card closing-float-card--4" data-closing-card data-depth="28" data-rot="-7" aria-hidden="true">
+          <img src="./assets/products/toalha-personalizada.webp?v=4k" alt="Toalha personalizada de praia" width="220" height="275" loading="lazy" />
+        </div>
+        <div class="closing-float-card closing-float-card--5" data-closing-card data-depth="18" data-rot="12" aria-hidden="true">
+          <img src="./assets/products/poncho-infantil.webp?v=4k" alt="Poncho infantil personalizado" width="220" height="275" loading="lazy" />
+        </div>
+        <div class="closing-float-card closing-float-card--6" data-closing-card data-depth="20" data-rot="-11" aria-hidden="true">
+          <img src="./assets/products/camiseta-gola-v.webp?v=4k" alt="Camiseta Dryfit personalizada" width="220" height="275" loading="lazy" />
+        </div>
+
+        <div class="closing-parallax-center" data-reveal>
+          <span class="section-kicker">Capítulo 08 • FF Decoraru • Personalizados &amp; Brindes</span>
+          <h2 id="closing-stage-heading" class="closing-parallax-center__title">
+            Sua marca e seus momentos com <span class="serif-accent" style="color: var(--gold-deep)">acabamento de presente.</span>
+          </h2>
+          <p class="section-subtitle" style="margin: 0 auto 1.75rem">
+            Informe o produto, a quantidade e a data do seu evento. Nossa equipe em Araranguá, SC responde pelo WhatsApp com orçamento completo e prévia da arte.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem">
+            <a
+              href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20equipe%20FF%20Decoraru!%20Gostaria%20de%20montar%20um%20or%C3%A7amento%20personalizado."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--lg"
+            >
+              Chamar no WhatsApp (+55 48 9643-2012)
+            </a>
+            <a
+              href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--instagram btn--lg"
+            >
+              Instagram @ffdecoraru
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         ARCHITECTURAL ESPRESSO CACAU (#261B15) FOOTER & END-OF-PAGE HANDOFF
+         ====================================================================== -->
+    <footer id="contato" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img
+              src="./assets/brand/logo-vertical-dark-gold.svg"
+              alt="FF Decoraru Personalizados e Brindes"
+              width="190"
+              height="152"
+              loading="lazy"
+              class="footer-brand__logo"
+            />
+            <p class="footer-brand__bio">
+              FF Decoraru. Sua marca e seus momentos com acabamento de presente. Personalizados corporativos, brindes e sublimação total de alta definição de Araranguá, SC para todo o Brasil.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Navegação Interativa</h3>
+            <ul class="footer-links">
+              <li><a href="#topo">01 • Hero 3D Espacial</a></li>
+              <li><a href="#galeria-categorias" data-scroll-story-cats>02 • Galeria Dinâmica 3D</a></li>
+              <li><a href="#como-funciona">03 • Estúdio App Interativo</a></li>
+              <li><a href="#medidas">04 • Retrato &amp; Paisagem</a></li>
+              <li><a href="#atacado">05 • Faixas de Atacado</a></li>
+              <li><a href="#catalogo">06 • Catálogo Completo (41)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Linhas do Catálogo</h3>
+            <ul class="footer-links">
+              <li><a href="#catalogo" data-jump-category="cangas">Cangas Personalizadas</a></li>
+              <li><a href="#catalogo" data-jump-category="lencos">Lenços e Bandanas</a></li>
+              <li><a href="#catalogo" data-jump-category="toalhas-praia">Toalhas de Praia e Fitness</a></li>
+              <li><a href="#catalogo" data-jump-category="ponchos">Ponchos Infantil e Adulto</a></li>
+              <li><a href="#catalogo" data-jump-category="bolsas">Bolsas, Sacochilas e Ecobags</a></li>
+              <li><a href="#catalogo" data-jump-category="camisetas">Camisetas Dryfit e Quadros</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Canais Oficiais</h3>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20FF%20Decoraru!%20Vim%20pelo%20site."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp: +55 48 9643-2012
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram: @ffdecoraru
+                </a>
+              </li>
+              <li>
+                <a href="mailto:ffde@ffde.com.br">E-mail: ffde@ffde.com.br</a>
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61555860452767"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Facebook Oficial
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Giant Architectural Wordmark with Official Optical Space ("FF DECORARU", Manual p. 3 Rule 04) -->
+        <div class="footer-giant-mark">
+          <span class="footer-giant-mark__word"><span>FF</span> DECORARU</span>
+          <a href="#topo" class="btn btn--ghost btn--sm" style="background: rgba(251,246,238,0.08); color: #FBF6EE; border-color: rgba(198,146,68,0.35)">
+            &uarr; Voltar ao topo 3D
+          </a>
+        </div>
+
+        <div class="footer-handoff-bar">
+          <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap">
+            <div class="footer-handoff-bar__track" aria-hidden="true">
+              <div id="footer-handoff-fill" class="footer-handoff-bar__fill"></div>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--gold-soft)">
+              100% da jornada explorada • Personalizados &amp; Sublimação sob medida
+            </span>
+          </div>
+          <a
+            href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20equipe%20FF%20Decoraru!%20Explorei%20o%20site%20completo%20e%20quero%20iniciar%20meu%20pedido%20personalizado."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--sm"
+          >
+            Iniciar atendimento no WhatsApp &rarr;
+          </a>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 FF Decoraru • Personalizados &amp; Brindes • Araranguá, SC. Atendimento: seg. a sex., 08h às 12h e 13h às 18h.</span>
+          <span>Enviamos para todo o Brasil.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Persistent Bottom-Left Interactive Chapter Stepper & Quick-Jump Menu -->
+    <nav class="chapter-stepper" aria-label="Controle rápido de capítulos">
+      <button id="chapter-stepper-prev" type="button" class="chapter-stepper__arrow" aria-label="Capítulo anterior" title="Capítulo anterior">
+        &uarr;
+      </button>
+      <button
+        id="chapter-stepper-toggle"
+        type="button"
+        class="chapter-stepper__pill"
+        aria-expanded="false"
+        aria-controls="chapter-stepper-menu"
+        title="Abrir índice interativo de capítulos"
+      >
+        <span id="chapter-stepper-num" class="chapter-stepper__num">01 / 08</span>
+        <span id="chapter-stepper-label" class="chapter-stepper__label-text">Início 3D</span>
+      </button>
+      <button id="chapter-stepper-next" type="button" class="chapter-stepper__arrow" aria-label="Próximo capítulo" title="Próximo capítulo">
+        &darr;
+      </button>
+
+      <div id="chapter-stepper-menu" class="chapter-menu" hidden></div>
+    </nav>
+
+    <!-- Floating Quick-Access Social & Atendimento Dock -->
+    <div class="floating-dock" aria-label="Acesso rápido às redes e atendimento">
+      <a
+        href="https://www.instagram.com/ffdecoraru?igsh=Znc2Ynh6MGptcmd2"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="floating-dock__insta"
+        aria-label="Visitar Instagram @ffdecoraru"
+        title="Instagram @ffdecoraru"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="4.5" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <a
+        href="https://wa.me/554896432012?text=Ol%C3%A1%2C%20equipe%20FF%20Decoraru!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento%20personalizado."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="floating-dock__wa"
+        aria-label="Falar no WhatsApp +55 48 9643-2012"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01Zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z" />
+        </svg>
+        <span>+55 48 9643-2012</span>
+      </a>
+    </div>
+
+    <!-- Product Lot Simulator & Complete Price Table Dialog -->
+    <dialog id="product-modal" class="pmodal" aria-labelledby="pmodal-title">
+      <div class="pmodal__shell">
+        <button id="product-modal-close" type="button" class="pmodal__close" aria-label="Fechar detalhes do produto">
+          &#10005;
+        </button>
+        <div id="product-modal-content"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

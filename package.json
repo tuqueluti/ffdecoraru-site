@@ -1,0 +1,24 @@
+{
+  "name": "ffdecoraru-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Novo site interativo e animado da FFDECORARU - Decorações & Personalizados",
+  "scripts": {
+    "dev": "vite --port 4321",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4321",
+    "test": "node --experimental-strip-types --test tests/catalog.test.ts"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

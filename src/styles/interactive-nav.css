@@ -1,0 +1,1841 @@
+/* ==========================================================================
+   PREMOTIO END-TO-END INTERACTIVE NAVIGATION, STUDIO APP & FORMAT STAGE
+   Official Brand System: Creme Algodão (#FBF6EE), Espresso Cacau (#261B15),
+   Ouro Mel (#C69244), Areia Avelã (#EFE4D4), Terracota (#B86B4B) & Aquarela
+   ========================================================================== */
+html.is-ruler-scrubbing,
+html.is-ruler-scrubbing * {
+  cursor: ns-resize !important;
+  user-select: none !important;
+}
+
+/* 1. Global Interactive Right-Edge Scroll Ruler (clickable & draggable) */
+.global-scroll-ruler {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 1120;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.global-scroll-ruler__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.global-ruler-tooltip {
+  position: fixed;
+  top: 0;
+  right: 34px;
+  z-index: 1130;
+  padding: 0.38rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background: rgba(38, 27, 21, 0.94);
+  border: 1px solid rgba(198, 146, 68, 0.35);
+  color: var(--ink-on-stage);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 10px 26px rgba(38, 27, 21, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.global-ruler-tooltip[hidden] {
+  display: none !important;
+}
+
+.story-edge-ruler {
+  display: none !important;
+}
+
+/* 2. Premotio-Style Floating Header (Auto-tuck on downscroll, reveal on upscroll) */
+.site-header {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.site-header.is-tucked {
+  transform: translate3d(0, -110%, 0);
+}
+
+.main-nav__link.is-active {
+  color: var(--gold-deep);
+}
+
+.main-nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.main-nav__link--sublimacao {
+  padding: 0.32rem 0.76rem;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  background: rgba(238, 108, 77, 0.11);
+  border: 1px solid rgba(238, 108, 77, 0.28);
+  color: #9A3720;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.main-nav__link--sublimacao::after {
+  display: none;
+}
+
+/* 3. Persistent Bottom-Left Interactive Chapter Stepper & Quick-Jump Popover */
+.chapter-stepper {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 960;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: rgba(38, 27, 21, 0.92);
+  border: 1px solid rgba(198, 146, 68, 0.28);
+  box-shadow: 0 14px 34px rgba(38, 27, 21, 0.28);
+  backdrop-filter: blur(12px);
+  color: var(--ink-on-stage);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.chapter-stepper.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.chapter-stepper__arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(251, 246, 238, 0.08);
+  color: var(--ink-on-stage);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.chapter-stepper__arrow:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-stepper__arrow:hover {
+    background: rgba(198, 146, 68, 0.24);
+  }
+}
+
+.chapter-stepper__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: transparent;
+  color: var(--ink-on-stage);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.chapter-stepper__num {
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.55rem);
+  width: min(305px, calc(100vw - 2rem));
+  padding: 0.45rem;
+  border-radius: var(--radius-m);
+  background: rgba(38, 27, 21, 0.97);
+  border: 1px solid rgba(198, 146, 68, 0.28);
+  box-shadow: 0 22px 48px rgba(38, 27, 21, 0.44);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  transform-origin: bottom left;
+}
+
+.chapter-menu[hidden] {
+  display: none !important;
+}
+
+.chapter-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 38px;
+  padding: 0.42rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-stage-muted);
+  text-align: left;
+  font-size: 0.80rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.chapter-menu__item.is-active {
+  background: rgba(198, 146, 68, 0.22);
+  color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-menu__item:hover {
+    background: rgba(251, 246, 238, 0.10);
+    color: #FFFFFF;
+  }
+}
+
+.chapter-menu__num {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--gold);
+}
+
+/* Shared Premotio-Style Segmented Pill Switch (.app-switch) */
+.app-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  padding: 0.28rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+.app-switch__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 36px;
+  padding: 0.38rem 0.88rem;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.app-switch__pill:active {
+  transform: scale(0.97);
+}
+
+.app-switch__pill.is-active {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+}
+
+/* ==========================================================================
+   4. CHAPTER 03: CLEAN SIDE-BY-SIDE PREMOTIO AI STUDIO + LOGO UPLOAD
+      Modeled 1:1 on Reference Video Frames #05-#07 (Zero overlapping cards)
+   ========================================================================== */
+.studio-section {
+  position: relative;
+  padding-block: clamp(3.75rem, 6.5vw, 6.25rem);
+  background: var(--bg-canvas);
+  border-top: 1px solid rgba(38, 27, 21, 0.08);
+}
+
+.ai-studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ai-studio-header__title {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.9rem, 1.45rem + 2.1vw, 3.05rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.ai-studio-header__arrow {
+  color: var(--gold-deep);
+}
+
+.ai-studio-header__right {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ai-studio-header__lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.ai-capability-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ai-capability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1px solid rgba(38, 27, 21, 0.09);
+  box-shadow: 0 4px 12px rgba(38, 27, 21, 0.04);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ai-capability-pill__spark {
+  color: var(--sub-coral);
+}
+
+/* Side-by-Side 2-Card Deck (Left AI Assistant + Logo Upload | Right Clean Editor Window) */
+.ai-studio-deck {
+  display: grid;
+  grid-template-columns: 326px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* LEFT CARD: AI Agent & Logo Upload Panel (Premotio × Agent style) */
+.ai-agent-panel {
+  background: #FFFFFF;
+  border: 1px solid rgba(38, 27, 21, 0.09);
+  border-radius: 20px;
+  padding: 1.1rem;
+  box-shadow: 0 20px 48px -22px rgba(38, 27, 21, 0.11);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.ai-agent-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(38, 27, 21, 0.07);
+}
+
+.ai-agent-panel__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ai-agent-panel__brand img {
+  width: 20px;
+  height: 20px;
+}
+
+.ai-agent-panel__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.ai-agent-panel__status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+}
+
+/* Logo Upload Dropzone */
+.ai-logo-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ai-logo-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.68rem 0.78rem;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(38, 27, 21, 0.18);
+  background: #FAF8F4;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.ai-logo-dropzone.is-dragover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-logo-dropzone:hover {
+    border-color: var(--gold);
+    background: #F6F1E7;
+  }
+}
+
+.ai-logo-preview-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid rgba(38, 27, 21, 0.10);
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #EFECE6 25%, transparent 25%),
+    linear-gradient(-45deg, #EFECE6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #EFECE6 75%),
+    linear-gradient(-45deg, transparent 75%, #EFECE6 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ai-logo-preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ai-logo-dropzone__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.ai-logo-dropzone__title {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-logo-dropzone__hint {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.ai-logo-dropzone__action {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+  text-decoration: underline;
+}
+
+.ai-logo-helpers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.ai-demo-logos {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ai-mini-chip {
+  min-height: 26px;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(38, 27, 21, 0.10);
+  background: #FFFFFF;
+  color: var(--ink-muted);
+  font-size: 0.67rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.ai-mini-chip.is-active {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  border-color: var(--ink);
+}
+
+/* Premotio-Style Clean Chat & Tool Log Feed */
+.ai-chat-feed {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  padding-block: 0.35rem;
+}
+
+.ai-chat-bubble-user {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 0.45rem 0.82rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ai-tool-exec {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 12px;
+  background: #FAF8F4;
+  border: 1px solid rgba(38, 27, 21, 0.06);
+}
+
+.ai-tool-exec__thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(38, 27, 21, 0.08);
+  flex-shrink: 0;
+}
+
+.ai-tool-exec__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ai-tool-exec__cmd {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.ai-tool-exec__desc {
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+/* Clean Hairline Prompt Bar + Primary AI Generate CTA */
+.ai-prompt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ai-prompt-form {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(38, 27, 21, 0.15);
+  background: #FFFFFF;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.ai-prompt-form:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 146, 68, 0.14);
+}
+
+.ai-prompt-form__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.76rem;
+  min-height: 32px;
+  outline: none;
+}
+
+.ai-prompt-form__send {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.ai-prompt-form__send:active {
+  transform: scale(0.93);
+}
+
+.ai-generate-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(198, 146, 68, 0.4);
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) ease;
+}
+
+.ai-generate-btn:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-generate-btn:hover {
+    background: #38281F;
+  }
+}
+
+.ai-generate-btn__spark {
+  color: var(--gold);
+}
+
+/* RIGHT CARD: Clean Premotio Studio App Window (Zero Overlap) */
+.studio-app {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(38, 27, 21, 0.09);
+  border-radius: 20px;
+  box-shadow: 0 22px 54px -22px rgba(38, 27, 21, 0.13);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-app__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(38, 27, 21, 0.07);
+  flex-wrap: wrap;
+}
+
+.studio-app__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.studio-app__brand-logo {
+  height: 26px;
+  width: auto;
+}
+
+.studio-app__project-name {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  padding-left: 0.6rem;
+  border-left: 1px solid rgba(38, 27, 21, 0.10);
+}
+
+.studio-view-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.18rem;
+  border-radius: var(--radius-pill);
+  background: #F5F2EC;
+}
+
+.studio-view-pill {
+  min-height: 28px;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.70rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.studio-view-pill.is-active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(38, 27, 21, 0.10);
+}
+
+.studio-app__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.studio-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 32px;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(38, 27, 21, 0.12);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.studio-download-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-download-btn:hover {
+    background: #FAF7F2;
+  }
+}
+
+.studio-app__export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.3rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease;
+}
+
+.studio-app__export-btn:active {
+  transform: scale(0.97);
+}
+
+/* 3-Column Clean Interior */
+.studio-app__workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr) 218px;
+  min-height: 465px;
+}
+
+.studio-app__sidebar {
+  border-right: 1px solid rgba(38, 27, 21, 0.07);
+  background: #FDFCFA;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.studio-line-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.16rem;
+  padding: 0.18rem;
+  border-radius: 8px;
+  background: #F3EFE7;
+}
+
+.studio-line-tab {
+  min-height: 27px;
+  padding: 0.2rem 0.3rem;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.studio-line-tab.is-active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(38, 27, 21, 0.08);
+}
+
+.studio-preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.42rem;
+}
+
+.studio-preset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.32rem;
+  border-radius: 10px;
+  border: 1px solid rgba(38, 27, 21, 0.08);
+  background: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-fast) ease;
+}
+
+.studio-preset-card:active {
+  transform: scale(0.97);
+}
+
+.studio-preset-card.is-active {
+  border-color: var(--ink);
+  box-shadow: 0 4px 12px -4px rgba(38, 27, 21, 0.16);
+}
+
+.studio-preset-card__thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #F5F1E9;
+}
+
+.studio-preset-card__name {
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+/* Center Live AI Stage */
+.studio-app__center {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.78rem;
+  background: #F7F5F0;
+  gap: 0.55rem;
+}
+
+.studio-canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio-variation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1px solid rgba(38, 27, 21, 0.08);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.studio-variation-badge img {
+  width: 14px;
+  height: 14px;
+}
+
+.studio-zoom-pill {
+  min-height: 27px;
+  padding: 0.2rem 0.64rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(38, 27, 21, 0.10);
+  background: #FFFFFF;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.studio-zoom-pill:active {
+  transform: scale(0.96);
+}
+
+.studio-zoom-pill.is-active {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  border-color: var(--ink);
+}
+
+.studio-preset-card__meta {
+  font-size: 0.60rem;
+  color: var(--ink-muted);
+  line-height: 1.15;
+}
+
+.studio-canvas-frame {
+  position: relative;
+  flex: 1;
+  min-height: 328px;
+  border-radius: 14px;
+  background: #EFECE5;
+  display: grid;
+  place-items: center;
+  padding: 0.78rem;
+  overflow: hidden;
+}
+
+.studio-canvas-product {
+  position: relative;
+  width: min(340px, 88%);
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 18px 40px -14px rgba(38, 27, 21, 0.22);
+}
+
+.studio-canvas-product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) ease;
+}
+
+.studio-canvas-product.is-zoomed img {
+  transform: scale(1.38);
+}
+
+/* AI Generation Scanline Overlay */
+.studio-ai-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(251, 246, 238, 0.74);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.studio-ai-loader.is-generating {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.studio-ai-loader__pill {
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(38, 27, 21, 0.22);
+}
+
+/* Clean Premotio Bottom Toast + Unobstructed 4-Step Footer Strip */
+.studio-toast-pill {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1px solid rgba(38, 27, 21, 0.08);
+  box-shadow: 0 6px 18px rgba(38, 27, 21, 0.07);
+  font-size: 0.70rem;
+  color: var(--ink-muted);
+}
+
+.studio-toast-pill strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.studio-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.32rem;
+  padding: 0.35rem;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(38, 27, 21, 0.07);
+}
+
+.studio-step-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.45rem;
+  border-radius: 7px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: #FAF8F4;
+}
+
+.studio-step-chip.is-done {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+}
+
+.studio-step-chip__num {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  color: var(--gold);
+}
+
+/* Right Column: Clean Minimal Property Inspector */
+.studio-app__inspector {
+  border-left: 1px solid rgba(38, 27, 21, 0.07);
+  background: #FDFCFA;
+  padding: 0.68rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.inspector-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid rgba(38, 27, 21, 0.06);
+}
+
+.inspector-group:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.inspector-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.inspector-style-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.inspector-style-btn {
+  min-height: 29px;
+  padding: 0.24rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid rgba(38, 27, 21, 0.08);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.70rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.inspector-style-btn.is-active {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  border-color: var(--ink);
+}
+
+.inspector-placement-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.2rem;
+  padding: 0.16rem;
+  border-radius: 8px;
+  background: #F3EFE7;
+}
+
+.inspector-place-btn {
+  min-height: 26px;
+  padding: 0.18rem 0.25rem;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.inspector-place-btn.is-active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(38, 27, 21, 0.09);
+}
+
+.inspector-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.3rem;
+}
+
+.inspector-swatch {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(38, 27, 21, 0.14);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) ease;
+}
+
+.inspector-swatch:active {
+  transform: scale(0.93);
+}
+
+.inspector-swatch.is-active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px #FFFFFF inset;
+}
+
+.inspector-input {
+  width: 100%;
+  min-height: 32px;
+  padding: 0.3rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid rgba(38, 27, 21, 0.12);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.73rem;
+}
+
+.inspector-qty-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.22rem;
+}
+
+.inspector-qty-btn {
+  min-height: 29px;
+  padding: 0.2rem;
+  border-radius: 6px;
+  border: 1px solid rgba(38, 27, 21, 0.10);
+  background: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.inspector-qty-btn.is-active {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  border-color: var(--ink);
+}
+
+.inspector-price-summary {
+  margin-top: 0.2rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 8px;
+  background: #FAF6EE;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   5. CHAPTER 04: PORTRAIT / LANDSCAPE INTERACTIVE FORMAT STAGE (Premotio #export)
+   ========================================================================== */
+.format-exporter {
+  margin-bottom: 2.5rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 6.3fr) minmax(0, 5.7fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+}
+
+.format-exporter__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.format-exporter__headline {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.format-exporter__headline-muted {
+  display: block;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.format-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.format-control-row__label {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  min-width: 92px;
+}
+
+.orient-icon {
+  display: inline-block;
+  border: 1.6px solid currentColor;
+  border-radius: 2px;
+}
+
+.orient-icon--portrait {
+  width: 10px;
+  height: 14px;
+}
+
+.orient-icon--landscape {
+  width: 15px;
+  height: 10px;
+}
+
+.morph-exporter__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.morph-exporter__sizes .app-switch__pill {
+  min-height: 34px;
+  padding: 0.32rem 0.72rem;
+  border: 1px solid var(--line);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.morph-exporter__sizes .app-switch__pill.is-active {
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  border-color: var(--gold);
+}
+
+.format-art-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.format-art-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-subtle);
+  transition: transform var(--dur-press) var(--ease-out), border-color var(--dur-fast) ease;
+}
+
+.format-art-btn:active {
+  transform: scale(0.94);
+}
+
+.format-art-btn.is-active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.format-art-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right Stage with Concentric Premotio Dashed Ghost Guides + Live Morphing Frame */
+.format-stage {
+  position: relative;
+  min-height: 410px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4ECE0 100%);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 1.5rem;
+  overflow: hidden;
+}
+
+.format-stage.is-wall-mode {
+  justify-content: flex-start;
+  padding-top: 2.1rem;
+  background: linear-gradient(180deg, #F6EFE4 0%, #EAE0D0 76%, #DDD0BC 76%, #E5D9C7 100%);
+}
+
+/* Concentric Dashed Aspect-Ratio Ghost Shapes (Premotio .export__shapes) */
+.format-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed rgba(38, 27, 21, 0.16);
+  border-radius: 16px;
+  pointer-events: none;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.format-stage.is-wall-mode .format-ghost {
+  opacity: 0.25;
+}
+
+.format-ghost--portrait {
+  width: 196px;
+  height: 284px;
+}
+
+.format-ghost--landscape {
+  width: 296px;
+  height: 192px;
+}
+
+.format-ghost--square {
+  width: 232px;
+  height: 232px;
+}
+
+.format-ghost.is-highlighted {
+  border-color: rgba(198, 146, 68, 0.72);
+}
+
+.frame-morph-wrap {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+
+.frame-morph-box {
+  width: 120px;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: var(--ink);
+  box-shadow:
+    6px 8px 0 rgba(38, 27, 21, 0.88),
+    0 24px 48px rgba(38, 27, 21, 0.28);
+  transition:
+    width var(--dur-base) var(--ease-out),
+    height var(--dur-base) var(--ease-out),
+    border-radius var(--dur-fast) ease;
+}
+
+.frame-morph-box.is-tela-only {
+  box-shadow: 0 16px 34px rgba(38, 27, 21, 0.20);
+  border: 2px dashed var(--gold);
+}
+
+.frame-morph-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame-dim-top {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.16rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--ink-on-stage);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.frame-dim-side {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.16rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  border: 1px solid rgba(198, 146, 68, 0.45);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Architectural 2,00m Sofa Reference Silhouette in Wall Mode */
+.format-sofa-ref {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(300px, 84%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.format-stage.is-wall-mode .format-sofa-ref {
+  opacity: 1;
+}
+
+.format-sofa-ref__svg {
+  width: 100%;
+  height: auto;
+  color: rgba(38, 27, 21, 0.42);
+}
+
+.format-sofa-ref__caption {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.format-stage__meta-pill {
+  position: absolute;
+  bottom: 0.85rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 249, 0.90);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  transition: opacity var(--dur-fast) ease;
+}
+
+.format-stage.is-wall-mode .format-stage__meta-pill {
+  opacity: 0;
+}
+
+.morph-exporter__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.morph-exporter__price {
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   6. CHAPTER 05: WHOLESALE ROLLING DIGITS SECTION (Premotio #pricing)
+   ========================================================================== */
+.wholesale-section {
+  padding-block: var(--space-2xl);
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--line);
+}
+
+.wholesale-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.wholesale-switch-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.25rem;
+}
+
+.wholesale-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.wholesale-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wholesale-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.wholesale-card__thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-m);
+  object-fit: cover;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.wholesale-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.wholesale-card__sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.80rem;
+  color: var(--ink-muted);
+}
+
+.wholesale-card__price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.price-roll {
+  height: 2.35rem;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.price-roll__strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.price-roll__row {
+  height: 2.35rem;
+  line-height: 2.35rem;
+  font-size: 1.88rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.wholesale-card__unit {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.wholesale-card__badge {
+  margin-left: auto;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.wholesale-card__badge.is-discount {
+  background: #DCFCE7;
+  color: #14532D;
+}
+
+.wholesale-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wholesale-card__cta {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   7. CHAPTER 08: CLOSING PARALLAX STAGE + ARCHITECTURAL FOOTER
+   ========================================================================== */
+.closing-parallax-stage {
+  position: relative;
+  min-height: 76svh;
+  padding-block: var(--space-2xl);
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.closing-float-card {
+  position: absolute;
+  width: clamp(130px, 14vw, 195px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.closing-float-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closing-float-card--1 { top: 8%;  left: 5%; }
+.closing-float-card--2 { top: 10%; right: 6%; }
+.closing-float-card--3 { bottom: 10%; left: 7%; }
+.closing-float-card--4 { bottom: 9%; right: 7%; }
+.closing-float-card--5 { top: 44%; left: -2%; }
+.closing-float-card--6 { top: 42%; right: -2%; }
+
+.closing-parallax-center {
+  position: relative;
+  z-index: 3;
+  max-width: 660px;
+  text-align: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-l);
+  background: rgba(251, 246, 238, 0.90);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.closing-parallax-center__title {
+  margin: 0.4rem 0 1rem;
+  font-size: var(--text-display);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.footer-giant-mark {
+  margin-top: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line-stage);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-giant-mark__word {
+  font-size: clamp(2.35rem, 7.2vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--ink-on-stage);
+}
+
+.footer-giant-mark__word span {
+  color: var(--gold);
+}
+
+.footer-handoff-bar {
+  margin-top: 2rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--radius-m);
+  background: rgba(251, 246, 238, 0.05);
+  border: 1px solid var(--line-stage);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-handoff-bar__track {
+  width: 140px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(251, 246, 238, 0.14);
+  overflow: hidden;
+}
+
+.footer-handoff-bar__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--sub-gradient);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (max-width: 1120px) {
+  .ai-studio-deck {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 920px) {
+  .studio-app__workspace {
+    grid-template-columns: 1fr;
+  }
+  .studio-app__sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(38, 27, 21, 0.08);
+  }
+  .studio-preset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio-app__inspector {
+    border-left: 0;
+    border-top: 1px solid rgba(38, 27, 21, 0.08);
+  }
+  .format-exporter,
+  .wholesale-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .closing-float-card--5,
+  .closing-float-card--6 {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .studio-preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-steps-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .closing-float-card {
+    opacity: 0.24;
+    width: 112px;
+  }
+  .chapter-stepper__label-text {
+    display: none;
+  }
+  .global-scroll-ruler {
+    width: 18px;
+  }
+}
