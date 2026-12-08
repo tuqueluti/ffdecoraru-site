@@ -266,12 +266,17 @@ function initGlobalInteractiveRulerAndChapters(): void {
     if (stepperNum) stepperNum.textContent = `${ch.num} / 0${PAGE_CHAPTERS.length}`;
     if (stepperLabel) stepperLabel.textContent = ch.shortLabel;
 
+    const mainNavEl = document.querySelector<HTMLElement>('.main-nav');
     document.querySelectorAll<HTMLElement>('.main-nav__link').forEach((link) => {
       const href = link.getAttribute('href') || '';
       const isMatch = href === `#${ch.id}`;
       link.classList.toggle('is-active', isMatch);
       if (isMatch) {
         link.setAttribute('aria-current', 'location');
+        if (mainNavEl && window.innerWidth <= 1080 && mainNavEl.scrollWidth > mainNavEl.clientWidth) {
+          const targetLeft = link.offsetLeft - mainNavEl.clientWidth * 0.5 + link.offsetWidth * 0.5;
+          mainNavEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
       } else {
         link.removeAttribute('aria-current');
       }

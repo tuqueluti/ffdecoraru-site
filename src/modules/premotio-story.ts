@@ -374,13 +374,14 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
       });
     }
 
-    // Update mobile horizontal pill bar
+    // Update mobile horizontal pill bar (pure horizontal scrollTo so sticky vertical scroll never jumps)
     if (catMobileStrip) {
       catMobileStrip.querySelectorAll<HTMLButtonElement>('[data-story-cat-btn]').forEach((pill, idx) => {
         const isCurrent = idx === activeCatIdx;
         pill.classList.toggle('is-active', isCurrent);
-        if (isCurrent) {
-          pill.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+        if (isCurrent && catMobileStrip.clientWidth > 0) {
+          const targetLeft = pill.offsetLeft - catMobileStrip.clientWidth * 0.5 + pill.offsetWidth * 0.5;
+          catMobileStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
         }
       });
     }
@@ -636,14 +637,40 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     { passive: true },
   );
 
+  storyStage.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!isMobileViewport || e.touches.length === 0) return;
+      const t = e.touches[0];
+      const rect = storyStage.getBoundingClientRect();
+      ptrNorm.x = clamp(((t.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 1.4, -1, 1);
+      ptrNorm.y = clamp(((t.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 1.2, -1, 1);
+    },
+    { passive: true },
+  );
+
   storyStage.addEventListener('click', (e) => {
     // Only trigger 3D raycast click if user didn't click an interactive DOM button/link
     const interactive = (e.target as HTMLElement).closest('a, button, input, select');
     if (interactive) return;
     if (hoveredProductId) {
       onSelectProduct(hoveredProductId);
-    } else if (currentStoryProgress > 0.34) {
-      // Allow clicking empty stage during category view without side effects
+    } else if (isMobileViewport && currentStoryProgress < 0.22) {
+      const rect = storyStage.getBoundingClientRect();
+      const tapNdc = new THREE.Vector2(
+        ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+        -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1),
+      );
+      raycaster.setFromCamera(tapNdc, camera);
+      const hits = raycaster.intersectObjects(
+        entries.map((entry) => entry.mesh),
+        false,
+      );
+      if (hits.length > 0) {
+        const hitMesh = hits[0].object as THREE.Mesh;
+        const pid = hitMesh.userData.productId as string | undefined;
+        if (pid) onSelectProduct(pid);
+      }
     }
   });
 
@@ -667,7 +694,7 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     highlight: number;
   } {
     const item = entry.item;
-    const mobScale = isMobileViewport ? 0.72 : 1.0;
+    const mobScale = isMobileViewport ? 0.76 : 1.0;
 
     // 1. HERO SCATTERED ORBIT POSE
     const idleAmp = reduced ? 0 : 1;
@@ -675,15 +702,23 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     const driftY = Math.cos(timeSec * 0.55 + item.phase * 1.3) * 0.13 * idleAmp;
     const driftRotZ = Math.sin(timeSec * 0.5 + item.phase) * 0.045 * idleAmp;
 
-    // Opposite-direction pointer parallax (foreground shifts farther than background)
-    const parallaxX = -ptrSmooth.x * 0.88 * item.depthFactor;
-    const parallaxY = ptrSmooth.y * 0.58 * item.depthFactor;
+    // Gentle ambient figure-8 parallax on mobile so floating 3D cards feel alive like desktop mouse motion
+    const effPtrX = isMobileViewport ? ptrSmooth.x + Math.sin(timeSec * 0.42) * 0.22 * idleAmp : ptrSmooth.x;
+    const effPtrY = isMobileViewport ? ptrSmooth.y + Math.cos(timeSec * 0.34) * 0.18 * idleAmp : ptrSmooth.y;
 
-    const heroX = item.heroPos.x * (isMobileViewport ? 0.62 : 1.0) + driftX + parallaxX;
-    const heroY = item.heroPos.y * (isMobileViewport ? 0.95 : 1.0) + driftY + parallaxY;
+    // Opposite-direction pointer parallax (foreground shifts farther than background)
+    const parallaxX = -effPtrX * 0.88 * item.depthFactor;
+    const parallaxY = effPtrY * 0.58 * item.depthFactor;
+
+    const heroX = item.heroPos.x * (isMobileViewport ? 0.54 : 1.0) + driftX + parallaxX;
+    const heroY =
+      item.heroPos.y * (isMobileViewport ? 0.90 : 1.0) +
+      (isMobileViewport ? -0.32 : 0) +
+      driftY +
+      parallaxY;
     const heroZ = item.heroPos.z;
-    const heroRx = item.heroRot.x + ptrSmooth.y * 0.12;
-    const heroRy = item.heroRot.y - ptrSmooth.x * 0.16;
+    const heroRx = item.heroRot.x + effPtrY * 0.12;
+    const heroRy = item.heroRot.y - effPtrX * 0.16;
     const heroRz = item.heroRot.z + driftRotZ;
     const heroS = item.heroScale * mobScale;
 
@@ -708,14 +743,15 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     const localGy = (2.0 - row) * 1.44 + (col % 2) * 0.28;
     // Rotate plane in 3D space so it sits as a dramatic tilted wall on the left half
     const wallCenterX = isMobileViewport ? 0 : -2.65;
+    const wallCenterY = isMobileViewport ? 0.95 : 0;
     const wallTiltY = 0.38;
     const wallTiltX = -0.24;
     const wallTiltZ = 0.20;
     const wallVec = new THREE.Vector3(localGx, localGy, 0)
       .applyEuler(new THREE.Euler(wallTiltX, wallTiltY, wallTiltZ))
-      .multiplyScalar(isMobileViewport ? 0.65 : 0.86);
+      .multiplyScalar(isMobileViewport ? 0.58 : 0.86);
     const wallX = wallCenterX + wallVec.x - ptrSmooth.x * 0.22;
-    const wallY = wallVec.y + ptrSmooth.y * 0.18;
+    const wallY = wallCenterY + wallVec.y + ptrSmooth.y * 0.18;
     const wallZ = wallVec.z - 0.8;
 
     // 4. CATEGORY-SPECIFIC 3D SPATIAL FORMATION (background kinetic sculpture during #galeria-categorias)
@@ -724,8 +760,10 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     const activeCatId = STORY_CATEGORIES[clamp(catIdx, 0, STORY_CATEGORIES.length - 1)].id;
     const isCategoryMatch = item.category === activeCatId;
 
-    // Position 3D formation subtly framing the center/left-center gap without obstructing right product cards
+    // Position 3D formation subtly framing the center/left-center gap (and upper open 3D window on mobile!)
     const stageAnchorX = isMobileViewport ? 0.0 : -0.35;
+    const stageAnchorY = isMobileViewport ? 2.05 : 0.0;
+    const mobFormSpan = isMobileViewport ? 0.64 : 1.0;
     const presetMode = catIdx % 5;
     let catX = 0;
     let catY = 0;
@@ -738,45 +776,51 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     if (presetMode === 0) {
       // Carousel Arc
       const a = (idx / total) * Math.PI * 2 + timeSec * 0.22 * idleAmp + catFloat * 0.9;
-      catX = stageAnchorX + Math.sin(a) * 2.9;
-      catY = Math.cos(a * 2) * 0.45;
+      catX = stageAnchorX + Math.sin(a) * 2.9 * mobFormSpan;
+      catY = stageAnchorY + Math.cos(a * 2) * 0.45 * mobFormSpan;
       catZ = Math.cos(a) * 2.2 - 2.4;
       catRy = a;
       catBend = 0.32;
     } else if (presetMode === 1) {
       // Pinwheel Ring
       const a = (idx / total) * Math.PI * 2 - timeSec * 0.18 * idleAmp;
-      const rad = isCategoryMatch ? 1.75 : 2.85;
+      const rad = (isCategoryMatch ? 1.75 : 2.85) * mobFormSpan;
       catX = stageAnchorX + Math.cos(a) * rad;
-      catY = Math.sin(a) * rad * 0.78;
+      catY = stageAnchorY + Math.sin(a) * rad * 0.78;
       catZ = isCategoryMatch ? -1.2 : -3.2;
       catRz = a - Math.PI * 0.5;
     } else if (presetMode === 2) {
       // Angled Studio Grid
-      catX = stageAnchorX + (col - 1.5) * 1.15;
-      catY = (2 - row) * 1.15;
+      catX = stageAnchorX + (col - 1.5) * 1.15 * mobFormSpan;
+      catY = stageAnchorY + (2 - row) * 1.15 * mobFormSpan;
       catZ = isCategoryMatch ? -1.1 : -3.4;
       catRy = 0.22;
       catRx = -0.14;
     } else if (presetMode === 3) {
       // Cylindrical Vertical Roll
       const a = (idx / total) * Math.PI * 2 + catFloat * 1.4;
-      catX = stageAnchorX + ((idx % 3) - 1) * 1.25;
-      catY = Math.sin(a) * 2.15;
+      catX = stageAnchorX + ((idx % 3) - 1) * 1.25 * mobFormSpan;
+      catY = stageAnchorY + Math.sin(a) * 2.15 * mobFormSpan;
       catZ = Math.cos(a) * 1.8 - 2.5;
       catRx = -a;
       catBend = 0.2;
     } else {
       // Perspective Cascade Trail
       const norm = idx / total - 0.5;
-      catX = stageAnchorX + norm * 4.8;
-      catY = -norm * 2.4;
+      catX = stageAnchorX + norm * 4.8 * mobFormSpan;
+      catY = stageAnchorY - norm * 2.4 * mobFormSpan;
       catZ = -Math.abs(norm) * 4.0 - (isCategoryMatch ? 0.9 : 2.6);
       catRy = -0.35;
       catRz = -0.08;
     }
 
-    const catOpacity = isMobileViewport ? 0.16 : isCategoryMatch ? 0.52 : 0.16;
+    const catOpacity = isMobileViewport
+      ? isCategoryMatch
+        ? 0.96
+        : 0.34
+      : isCategoryMatch
+        ? 0.52
+        : 0.16;
     const catScale = (isCategoryMatch ? 0.92 : 0.70) * mobScale;
 
     // Blend smoothly across phases based on normalized story scroll `progress`

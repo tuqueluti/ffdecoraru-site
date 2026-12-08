@@ -620,26 +620,33 @@
 }
 
 /* --------------------------------------------------------------------------
-   MOBILE ADAPTATION FOR 3D STICKY STORY
+   MOBILE ADAPTATION FOR 3D STICKY STORY (Matches Desktop Premotio Feel)
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .story-room {
-    height: calc(7.4 * 100svh);
+    height: calc(5.8 * 100svh);
   }
   .story-anchor-mark {
-    top: calc(7.4 * 0.37 * 100svh);
+    top: calc(5.8 * 0.37 * 100svh);
   }
+  .story-layer {
+    padding-top: 0.75rem;
+    padding-bottom: 0.85rem;
+  }
+  /* Keep Desktop's signature Left / Right Split Headline on Mobile too */
   .story-hero__split-h1 {
-    flex-direction: column;
-    gap: 0.4rem;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: clamp(1.26rem, 5.15vw, 1.95rem);
+  }
+  .story-hero__col {
+    padding: 0.25rem 0.42rem;
   }
   .story-hero__col--right {
-    text-align: left;
-    align-items: flex-start;
-  }
-  .story-hero__notes {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    text-align: right;
+    align-items: flex-end;
   }
   .story-bridge__grid {
     grid-template-columns: 1fr;
@@ -647,11 +654,29 @@
   .story-bridge__spacer {
     display: none;
   }
+  .story-bridge__content {
+    padding: 1.15rem 1.25rem;
+    margin-top: auto;
+  }
+  .story-bridge__title {
+    font-size: clamp(1.55rem, 6vw, 2.15rem);
+  }
+  .story-bridge__lead {
+    font-size: 0.86rem;
+    margin-bottom: 1rem;
+  }
+  /* Mobile Chapter 02: Top category pill index + Open 3D WebGL window + Bottom horizontal carousel (zero vertical scroll trap!) */
+  .story-cats {
+    align-items: stretch;
+  }
   .story-cats__layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 0.75rem;
-    height: calc(100svh - 5.4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0.5rem;
+    height: 100%;
+    padding-bottom: 2.35rem;
   }
   .story-cats__ruler,
   .story-cats__list-wrap,
@@ -660,19 +685,24 @@
   }
   .story-cats__mobile-strip {
     display: flex;
-    gap: 0.4rem;
+    gap: 0.36rem;
     width: 100%;
     overflow-x: auto;
-    padding-bottom: 0.25rem;
+    padding: 0.22rem 0.1rem;
+    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
+  .story-cats__mobile-strip::-webkit-scrollbar {
+    display: none;
+  }
   .story-mobile-pill {
-    min-height: 40px;
-    padding: 0.4rem 0.85rem;
+    min-height: 34px;
+    padding: 0.3rem 0.74rem;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--line);
-    background: var(--bg-elev);
-    font-size: var(--text-xs);
+    border: 1px solid rgba(226, 212, 193, 0.85);
+    background: rgba(255, 253, 249, 0.88);
+    backdrop-filter: blur(10px);
+    font-size: 0.73rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -682,7 +712,65 @@
     color: var(--bg-elev);
     border-color: var(--ink);
   }
+  .story-cats__showcase {
+    height: auto;
+    max-height: 55svh;
+    margin-top: auto;
+    padding: 0.7rem 0.78rem;
+    gap: 0.52rem;
+    background: rgba(255, 253, 249, 0.91);
+  }
+  .dcat-header {
+    padding-bottom: 0.45rem;
+    gap: 0.45rem;
+  }
+  .dcat-header__title {
+    font-size: 1.05rem;
+  }
+  .dcat-header .btn--sm {
+    min-height: 32px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.69rem;
+  }
   .dcat-cards-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    flex: none;
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(214px, 64vw);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    gap: 0.65rem;
+    padding-right: 0.2rem;
+    padding-bottom: 0.2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dcat-card {
+    scroll-snap-align: start;
+  }
+  .dcat-card__media {
+    aspect-ratio: 16 / 10.5;
+  }
+  .dcat-card__body {
+    padding: 0.58rem;
+    gap: 0.22rem;
+  }
+  .dcat-card__title {
+    font-size: 0.84rem;
+  }
+  .dcat-card__fabric {
+    -webkit-line-clamp: 1;
+    font-size: 0.69rem;
+  }
+  .dcat-card__wa {
+    min-height: 34px;
+    font-size: 0.71rem;
+    margin-top: 0.25rem;
+  }
+  .dcat-card__sim-btn {
+    min-height: 30px;
+    padding: 0.2rem 0.5rem;
   }
 }

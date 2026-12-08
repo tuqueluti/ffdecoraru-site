@@ -1796,6 +1796,13 @@ html.is-ruler-scrubbing * {
   }
 }
 
+@media (max-width: 960px) {
+  /* Keep compact mobile 2-row Desktop-style header always flush with sticky 3D stage */
+  .site-header.is-tucked {
+    transform: none;
+  }
+}
+
 @media (max-width: 920px) {
   .studio-app__workspace {
     grid-template-columns: 1fr;
@@ -1822,20 +1829,59 @@ html.is-ruler-scrubbing * {
 }
 
 @media (max-width: 720px) {
+  .app-switch {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .app-switch::-webkit-scrollbar {
+    display: none;
+  }
+  .app-switch__pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .studio-preset-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .studio-steps-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .closing-float-card {
-    opacity: 0.24;
-    width: 112px;
+    opacity: 0.28;
+    width: 108px;
+  }
+  /* Keep Desktop-style named Chapter Stepper visible on mobile without colliding with Floating Dock */
+  .chapter-stepper {
+    left: 0.55rem;
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+    padding: 0.22rem;
+    gap: 0.16rem;
+  }
+  .chapter-stepper__arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+  }
+  .chapter-stepper__pill {
+    min-height: 28px;
+    padding: 0.2rem 0.48rem;
+    font-size: 0.69rem;
+    gap: 0.32rem;
+  }
+  .chapter-stepper__num {
+    font-size: 0.64rem;
   }
   .chapter-stepper__label-text {
-    display: none;
+    display: inline-block;
+    max-width: 74px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .global-scroll-ruler {
-    width: 18px;
+    width: 20px;
   }
 }
