@@ -1429,18 +1429,13 @@ a {
 .product-card__actions {
   margin-top: 0.65rem;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .product-card__wa {
   width: 100%;
-  padding-inline: 0.9rem;
-}
-
-.product-card__detail-btn {
-  padding-inline: 0.85rem;
-  font-size: var(--text-xs);
+  justify-content: center;
+  padding-inline: 1rem;
 }
 
 .catalog-empty {

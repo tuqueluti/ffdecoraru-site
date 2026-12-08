@@ -148,13 +148,6 @@ function renderProductCard(product: CatalogProduct, selectedIndex: number): stri
             ${WHATSAPP_ICON}
             <span>Pedir no WhatsApp</span>
           </a>
-          <button
-            type="button"
-            class="btn btn--ghost product-card__detail-btn"
-            data-modal-open="${product.id}"
-          >
-            Tabela e lote
-          </button>
         </div>
       </div>
     </article>
