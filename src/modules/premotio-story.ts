@@ -412,10 +412,20 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
 
   // Click on any category button scrolls smoothly to that category's exact scroll band
   function scrollToCategoryIndex(catIdx: number): void {
-    if (!storyRoom) return;
+    if (!storyRoom || !storyStage) return;
+    if (window.innerWidth < 900) {
+      const stageTop = parseFloat(getComputedStyle(storyStage).top) || 82;
+      const roomDocTop = storyRoom.getBoundingClientRect().top + window.scrollY;
+      const pinnedTravel = Math.max(1, storyRoom.offsetHeight - storyStage.offsetHeight);
+      const catEnd = 0.915;
+      const bandWidth = (catEnd - 0.36) / STORY_CATEGORIES.length;
+      const targetProgress = 0.36 + (catIdx + 0.42) * bandWidth;
+      scrollToY(roomDocTop - stageTop + targetProgress * pinnedTravel, 0.9);
+      return;
+    }
     const roomTop = storyRoom.getBoundingClientRect().top + window.scrollY;
     const maxScroll = Math.max(1, storyRoom.offsetHeight - window.innerHeight);
-    // Categories span progress [0.36 .. 0.985]
+    // Categories span progress [0.36 .. 0.985] on desktop
     const bandWidth = (0.985 - 0.36) / STORY_CATEGORIES.length;
     const targetProgress = 0.36 + (catIdx + 0.45) * bandWidth;
     scrollToY(roomTop + targetProgress * maxScroll, 0.95);
@@ -760,10 +770,10 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     const activeCatId = STORY_CATEGORIES[clamp(catIdx, 0, STORY_CATEGORIES.length - 1)].id;
     const isCategoryMatch = item.category === activeCatId;
 
-    // Position 3D formation subtly framing the center/left-center gap (and upper open 3D window on mobile!)
+    // Position 3D formation subtly framing the center/left-center gap (and centered inside the upper open 3D window on mobile!)
     const stageAnchorX = isMobileViewport ? 0.0 : -0.35;
-    const stageAnchorY = isMobileViewport ? 2.05 : 0.0;
-    const mobFormSpan = isMobileViewport ? 0.64 : 1.0;
+    const stageAnchorY = isMobileViewport ? 2.55 : 0.0;
+    const mobFormSpan = isMobileViewport ? 0.52 : 1.0;
     const presetMode = catIdx % 5;
     let catX = 0;
     let catY = 0;
@@ -821,7 +831,7 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
       : isCategoryMatch
         ? 0.52
         : 0.16;
-    const catScale = (isCategoryMatch ? 0.92 : 0.70) * mobScale;
+    const catScale = (isCategoryMatch ? 0.92 : 0.70) * (isMobileViewport ? 0.62 : mobScale);
 
     // Blend smoothly across phases based on normalized story scroll `progress`
     if (progress <= 0.20) {
@@ -941,7 +951,8 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
         const enter = smoothstep(0.355, 0.395, progress);
         layerCategories.style.opacity = enter.toFixed(3);
 
-        const catNorm = clamp((progress - 0.36) / (0.985 - 0.36), 0, 0.9999);
+        const catEnd = isMobileViewport ? 0.915 : 0.985;
+        const catNorm = clamp((progress - 0.36) / (catEnd - 0.36), 0, 0.9999);
         const nextCatIdx = Math.floor(catNorm * STORY_CATEGORIES.length);
         setActiveCategoryUI(nextCatIdx);
         drawTickRuler(catRulerCanvas, catNorm, 45);
@@ -953,7 +964,7 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
 
   // Shared Single-Ticker Render Loop
   const unsubscribe = subscribeFrame((timeSec, scrollVelocity) => {
-    if (!renderer || !storyRoom) return;
+    if (!renderer || !storyRoom || !storyStage) return;
 
     const roomRect = storyRoom.getBoundingClientRect();
     // Pause GPU work when scrolled completely past the story room
@@ -961,8 +972,15 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
       return;
     }
 
-    const maxTravel = Math.max(1, storyRoom.offsetHeight - window.innerHeight);
-    const rawProgress = clamp(-roomRect.top / maxTravel, 0, 1);
+    let rawProgress: number;
+    if (isMobileViewport) {
+      const stageTop = parseFloat(getComputedStyle(storyStage).top) || 82;
+      const pinnedTravel = Math.max(1, storyRoom.offsetHeight - storyStage.offsetHeight);
+      rawProgress = clamp((stageTop - roomRect.top) / pinnedTravel, 0, 1);
+    } else {
+      const maxTravel = Math.max(1, storyRoom.offsetHeight - window.innerHeight);
+      rawProgress = clamp(-roomRect.top / maxTravel, 0, 1);
+    }
     currentStoryProgress += (rawProgress - currentStoryProgress) * (reduced ? 1 : 0.24);
 
     ptrSmooth.x += (ptrNorm.x - ptrSmooth.x) * 0.085;

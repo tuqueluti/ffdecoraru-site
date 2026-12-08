@@ -665,18 +665,22 @@
     font-size: 0.86rem;
     margin-bottom: 1rem;
   }
-  /* Mobile Chapter 02: Top category pill index + Open 3D WebGL window + Bottom horizontal carousel (zero vertical scroll trap!) */
+  /* Mobile Chapter 02: Top category pill index + Open 3D WebGL window + Unclipped Bottom horizontal carousel */
   .story-cats {
     align-items: stretch;
+  }
+  .story-cats.story-layer {
+    padding-top: 0.42rem;
+    padding-bottom: 3.35rem;
   }
   .story-cats__layout {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: stretch;
-    gap: 0.5rem;
+    gap: 0.35rem;
     height: 100%;
-    padding-bottom: 2.35rem;
+    padding-bottom: 0;
   }
   .story-cats__ruler,
   .story-cats__list-wrap,
@@ -685,27 +689,29 @@
   }
   .story-cats__mobile-strip {
     display: flex;
-    gap: 0.36rem;
+    gap: 0.34rem;
     width: 100%;
     overflow-x: auto;
-    padding: 0.22rem 0.1rem;
+    padding: 0.16rem 0.2rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    flex-shrink: 0;
   }
   .story-cats__mobile-strip::-webkit-scrollbar {
     display: none;
   }
   .story-mobile-pill {
-    min-height: 34px;
-    padding: 0.3rem 0.74rem;
+    min-height: 31px;
+    padding: 0.24rem 0.68rem;
     border-radius: var(--radius-pill);
     border: 1px solid rgba(226, 212, 193, 0.85);
-    background: rgba(255, 253, 249, 0.88);
+    background: rgba(255, 253, 249, 0.92);
     backdrop-filter: blur(10px);
-    font-size: 0.73rem;
+    font-size: 0.71rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
+    flex-shrink: 0;
   }
   .story-mobile-pill.is-active {
     background: var(--ink);
@@ -714,63 +720,108 @@
   }
   .story-cats__showcase {
     height: auto;
-    max-height: 55svh;
+    max-height: none;
+    overflow: visible;
     margin-top: auto;
-    padding: 0.7rem 0.78rem;
-    gap: 0.52rem;
-    background: rgba(255, 253, 249, 0.91);
+    padding: 0.58rem 0.68rem 0.64rem;
+    gap: 0.44rem;
+    background: rgba(255, 253, 249, 0.93);
   }
   .dcat-header {
-    padding-bottom: 0.45rem;
-    gap: 0.45rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding-bottom: 0.38rem;
+    gap: 0.4rem;
+  }
+  .dcat-header__titles {
+    min-width: 0;
+    flex: 1;
+  }
+  .dcat-header__preset {
+    font-size: 0.58rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .dcat-header__title {
-    font-size: 1.05rem;
+    font-size: 0.94rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dcat-header__title small {
+    font-size: 0.70rem;
   }
   .dcat-header .btn--sm {
-    min-height: 32px;
-    padding: 0.25rem 0.65rem;
-    font-size: 0.69rem;
+    min-height: 28px;
+    padding: 0.2rem 0.56rem;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .dcat-cards-grid {
     flex: none;
     display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: min(214px, 64vw);
+    grid-auto-columns: min(206px, 62vw);
     overflow-x: auto;
-    overflow-y: hidden;
+    overflow-y: visible;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
-    gap: 0.65rem;
+    gap: 0.58rem;
     padding-right: 0.2rem;
-    padding-bottom: 0.2rem;
+    padding-bottom: 0.1rem;
     -webkit-overflow-scrolling: touch;
   }
   .dcat-card {
     scroll-snap-align: start;
   }
   .dcat-card__media {
-    aspect-ratio: 16 / 10.5;
+    aspect-ratio: 16 / 9.2;
   }
   .dcat-card__body {
-    padding: 0.58rem;
-    gap: 0.22rem;
+    padding: 0.48rem 0.54rem 0.52rem;
+    gap: 0.16rem;
+  }
+  .dcat-card__dim {
+    font-size: 0.63rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .dcat-card__title {
-    font-size: 0.84rem;
+    font-size: 0.80rem;
+    line-height: 1.18;
+  }
+  .dcat-card__title button {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .dcat-card__fabric {
     -webkit-line-clamp: 1;
-    font-size: 0.69rem;
+    font-size: 0.66rem;
+  }
+  .dcat-card__price-line {
+    padding-top: 0.3rem;
+  }
+  .dcat-card__price-hint {
+    font-size: 0.61rem;
+  }
+  .dcat-card__price {
+    font-size: 0.96rem;
   }
   .dcat-card__wa {
-    min-height: 34px;
-    font-size: 0.71rem;
-    margin-top: 0.25rem;
+    min-height: 32px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.69rem;
+    margin-top: 0.2rem;
   }
   .dcat-card__sim-btn {
-    min-height: 30px;
-    padding: 0.2rem 0.5rem;
+    min-height: 27px;
+    padding: 0.16rem 0.46rem;
+    font-size: 0.65rem;
   }
 }

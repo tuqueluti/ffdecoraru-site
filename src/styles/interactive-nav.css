@@ -1791,8 +1791,12 @@ html.is-ruler-scrubbing * {
 
 @media (max-width: 1120px) {
   .ai-studio-deck {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.15rem;
+  }
+  .ai-agent-panel,
+  .studio-app {
+    min-width: 0;
   }
 }
 
@@ -1805,11 +1809,15 @@ html.is-ruler-scrubbing * {
 
 @media (max-width: 920px) {
   .studio-app__workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .studio-app__sidebar {
     border-right: 0;
     border-bottom: 1px solid rgba(38, 27, 21, 0.08);
+    min-width: 0;
+  }
+  .studio-app__center {
+    min-width: 0;
   }
   .studio-preset-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1817,10 +1825,17 @@ html.is-ruler-scrubbing * {
   .studio-app__inspector {
     border-left: 0;
     border-top: 1px solid rgba(38, 27, 21, 0.08);
+    min-width: 0;
   }
   .format-exporter,
   .wholesale-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .format-exporter__controls,
+  .format-control-row,
+  .format-stage,
+  .wholesale-card {
+    min-width: 0;
   }
   .closing-float-card--5,
   .closing-float-card--6 {
@@ -1829,17 +1844,107 @@ html.is-ruler-scrubbing * {
 }
 
 @media (max-width: 720px) {
-  .app-switch {
+  /* Chapter 04 Quadros: strict inner containment so zero text or pill ever leaves the card */
+  .format-exporter {
+    padding: 1.15rem 1rem;
+    overflow: hidden;
+  }
+  .format-exporter__headline {
+    font-size: clamp(1.30rem, 5.3vw, 1.70rem);
+    line-height: 1.14;
+    overflow-wrap: break-word;
+  }
+  .format-control-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.32rem;
+    width: 100%;
+  }
+  .format-control-row__label {
+    min-width: 0;
+  }
+  .format-control-row .app-switch {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    padding: 0.24rem;
+    gap: 0.24rem;
+  }
+  .format-control-row .app-switch__pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0.3rem 0.52rem;
+    font-size: 0.72rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.18;
+  }
+  .morph-exporter__sizes {
+    gap: 0.3rem;
+  }
+  .morph-exporter__sizes .app-switch__pill {
+    flex: 1 1 calc(33.33% - 0.3rem);
+    justify-content: center;
+    padding: 0.28rem 0.42rem;
+    font-size: 0.69rem;
+  }
+  .morph-exporter__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .morph-exporter__footer .btn {
+    width: 100%;
+  }
+  .format-stage {
+    min-height: 335px;
+    padding: 1.8rem 0.85rem 1.2rem;
+  }
+  .format-ghost--landscape {
+    width: min(246px, 84%);
+    height: 160px;
+  }
+  .format-ghost--portrait {
+    width: 168px;
+    height: 242px;
+  }
+  .format-ghost--square {
+    width: 196px;
+    height: 196px;
+  }
+  .frame-morph-wrap {
+    max-width: calc(100% - 58px);
+  }
+  .frame-dim-side {
+    left: calc(100% + 6px);
+    font-size: 0.61rem;
+    padding: 0.14rem 0.4rem;
+  }
+  .format-sofa-ref__caption,
+  .format-stage__meta-pill {
+    max-width: calc(100% - 1.2rem);
+    white-space: normal;
+    text-align: center;
+    font-size: 0.61rem;
+  }
+  /* Chapter 05 Wholesale segmented switch: contained horizontal scroll */
+  .wholesale-switch-row {
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .wholesale-switch-row .app-switch {
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
-  .app-switch::-webkit-scrollbar {
+  .wholesale-switch-row .app-switch::-webkit-scrollbar {
     display: none;
   }
-  .app-switch__pill {
+  .wholesale-switch-row .app-switch__pill {
     white-space: nowrap;
     flex-shrink: 0;
   }
