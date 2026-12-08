@@ -290,6 +290,7 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
   const catRulerCanvas = document.getElementById('story-cat-ruler') as HTMLCanvasElement | null;
 
   const layerHero = document.getElementById('story-layer-hero');
+  const heroFloatingLogo = document.getElementById('story-hero-floating-logo');
   const layerUnionBadge = document.getElementById('story-union-badge');
   const layerBridge = document.getElementById('story-layer-bridge');
   const layerCategories = document.getElementById('story-layer-categories');
@@ -617,6 +618,25 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
   const ndc = new THREE.Vector2(-10, -10);
   let hoveredProductId: string | null = null;
   let pointerInsideStage = false;
+  let pointerOverHeroLogo = false;
+  let heroLogoHoverSmooth = 0;
+
+  if (heroFloatingLogo) {
+    heroFloatingLogo.addEventListener(
+      'pointerenter',
+      () => {
+        pointerOverHeroLogo = true;
+      },
+      { passive: true },
+    );
+    heroFloatingLogo.addEventListener(
+      'pointerleave',
+      () => {
+        pointerOverHeroLogo = false;
+      },
+      { passive: true },
+    );
+  }
 
   storyStage.addEventListener(
     'pointermove',
@@ -720,9 +740,9 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
     const parallaxX = -effPtrX * 0.88 * item.depthFactor;
     const parallaxY = effPtrY * 0.58 * item.depthFactor;
 
-    const heroX = item.heroPos.x * (isMobileViewport ? 0.54 : 1.0) + driftX + parallaxX;
+    const heroX = item.heroPos.x * (isMobileViewport ? 0.58 : 1.03) + driftX + parallaxX;
     const heroY =
-      item.heroPos.y * (isMobileViewport ? 0.90 : 1.0) +
+      item.heroPos.y * (isMobileViewport ? 0.95 : 1.05) +
       (isMobileViewport ? -0.32 : 0) +
       driftY +
       parallaxY;
@@ -985,11 +1005,45 @@ export function initPremotioStory(onSelectProduct: (productId: string) => void):
 
     ptrSmooth.x += (ptrNorm.x - ptrSmooth.x) * 0.085;
     ptrSmooth.y += (ptrNorm.y - ptrSmooth.y) * 0.085;
+    heroLogoHoverSmooth += ((pointerOverHeroLogo ? 1 : 0) - heroLogoHoverSmooth) * 0.14;
 
     syncDomLayers(currentStoryProgress);
 
+    // Synchronized 3D Floating Hero Centerpiece Logo (phase-locked with 3D product cloud)
+    if (heroFloatingLogo && currentStoryProgress < 0.155) {
+      const idleAmp = reduced ? 0 : 1;
+      const effPtrX = isMobileViewport ? ptrSmooth.x + Math.sin(timeSec * 0.42) * 0.22 * idleAmp : ptrSmooth.x;
+      const effPtrY = isMobileViewport ? ptrSmooth.y + Math.cos(timeSec * 0.34) * 0.18 * idleAmp : ptrSmooth.y;
+
+      const bobX = Math.sin(timeSec * 0.62 + 0.45) * 7.5 * idleAmp;
+      const bobY = (Math.cos(timeSec * 0.54) * 10.5 + Math.sin(timeSec * 1.08) * 2.5) * idleAmp;
+      const paraX = -effPtrX * (isMobileViewport ? 14 : 26);
+      const paraY = -effPtrY * (isMobileViewport ? 11 : 19);
+
+      const exitT = smoothstep(0.025, 0.138, currentStoryProgress);
+      const scrollLiftY = -exitT * 30;
+      const velTilt = reduced ? 0 : clamp(scrollVelocity * 0.08, -7, 7);
+
+      const rotX = Math.cos(timeSec * 0.52) * 3.2 * idleAmp + effPtrY * 9.5 + velTilt;
+      const rotY = Math.sin(timeSec * 0.44) * 4.4 * idleAmp - effPtrX * 12.5;
+      const rotZ = Math.sin(timeSec * 0.48 + 0.25) * 1.65 * idleAmp - effPtrX * 1.8;
+
+      const scale = (1 - exitT * 0.22) * (1 + heroLogoHoverSmooth * 0.055);
+      const alpha = 1 - exitT;
+
+      const tx = bobX + paraX;
+      const ty = bobY + paraY + scrollLiftY;
+
+      heroFloatingLogo.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      heroFloatingLogo.style.opacity = alpha.toFixed(3);
+
+      const breatheSub = Math.pow(0.5 + 0.5 * Math.sin(timeSec * 0.58 - 0.6), 2.4) * 0.22 * idleAmp;
+      const subAlpha = clamp(Math.max(breatheSub, heroLogoHoverSmooth), 0, 1);
+      heroFloatingLogo.style.setProperty('--hero-logo-sub-alpha', subAlpha.toFixed(3));
+    }
+
     // Raycast hover detection during Hero scattered phase
-    if (!isMobileViewport && pointerInsideStage && currentStoryProgress < 0.22) {
+    if (!isMobileViewport && pointerInsideStage && !pointerOverHeroLogo && currentStoryProgress < 0.22) {
       raycaster.setFromCamera(ndc, camera);
       const hits = raycaster.intersectObjects(
         entries.map((e) => e.mesh),
